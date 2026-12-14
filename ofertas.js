@@ -8,7 +8,7 @@ window.OFERTAS = [
     texto: 'Del 13 al 21 de diciembre, todo el apartamento para hasta 6 personas. IVA incluido.',
     boton: 'Separar mis fechas',
     mensaje: 'Hola, vi la oferta de diciembre desde $380.000 la noche. ¿Qué fechas tienen disponibles?',
-    imagen: 'fotos/portovento-605/12.jpg',
+    imagen: 'fotos/portovento-605/07.jpg',
     desde: '2026-12-01', hasta: '2026-12-20'
   },
   {
