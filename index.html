@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Apartamento Cartagena · Frente al mar en Morros</title>
+<meta name="description" content="Apartamentos frente al mar en Morros, La Boquilla, Cartagena. Reserva directo con el dueño por WhatsApp, sin comisiones de plataformas.">
+<meta property="og:title" content="Tu Apartamento Cartagena · Frente al mar en Morros">
+<meta property="og:description" content="Reserva directo con el dueño, sin comisiones. Morros, La Boquilla: salida directa a la playa, piscinas con jacuzzi y vista al mar.">
+<meta property="og:image" content="fotos/portovento-605/03.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b4a63;--sea2:#0e6f8a;--turq:#3cc7c2;--sand:#f6efe3;--coral:#ff6b4a;--ink:#10232c;--mute:#4f6570;--bg:#fff;--card:#fff;--line:#e3e9ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:700}
+h2{font-size:clamp(28px,4vw,42px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:var(--sea);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font:700 24px Outfit,sans-serif;text-decoration:none;letter-spacing:.2px}
+.logo span{color:var(--turq)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+
+.hero{position:relative;color:#fff;background:var(--sea)}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;filter:saturate(1.05)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,40,54,.86) 0%,rgba(6,40,54,.55) 50%,rgba(6,40,54,.1) 100%)}
+.hero .wrap{position:relative;padding:clamp(70px,13vw,150px) 20px clamp(60px,10vw,120px)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:560px;margin:0 0 26px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:14px}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.sand{background:var(--sand)}
+.seaband{background:var(--sea);color:#fff}
+.sub{color:var(--mute);max-width:640px;margin:0 0 34px}
+.seaband .sub{color:#cfe6ee}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.why b{display:block;font:600 40px Outfit,sans-serif;color:var(--turq)}
+.why p{margin:6px 0 0;color:#d7ebf1}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(11,74,99,.12);text-decoration:none;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .in{padding:18px 20px 22px}
+.card .meta{color:var(--mute);font-size:15px;margin:0 0 10px}
+.card .price{font:600 20px Outfit,sans-serif;color:var(--sea2)}
+.card.soon{border:2px dashed var(--line);box-shadow:none;align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:var(--mute);min-height:280px}
+
+.detail{display:none}
+.detail.on{display:block}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;border-radius:16px}
+.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,40,54,.75);color:#fff;font-size:14px;padding:4px 10px;border-radius:8px}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin:10px 0 0}
+.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--sea);font-size:22px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:34px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{background:var(--sand);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font:600 24px Outfit,sans-serif;color:var(--sea)}
+.facts span{font-size:14px;color:var(--mute)}
+ul.am{columns:2;column-gap:28px;padding-left:20px;margin:0 0 24px}
+@media(max-width:520px){ul.am{columns:1}}
+ul.am li{margin:0 0 6px;break-inside:avoid}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+
+.quote{background:var(--sea);color:#fff;border-radius:20px;padding:26px;position:sticky;top:84px}
+@media(max-width:880px){.quote{position:static}}
+.quote label{display:block;font-size:14px;margin:0 0 4px;color:#cfe6ee}
+.quote input,.quote select{width:100%;min-height:48px;border-radius:10px;border:0;padding:0 12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.sum{background:rgba(255,255,255,.08);border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum .t{border-top:1px solid rgba(255,255,255,.25);margin-top:6px;padding-top:8px;font:600 20px Outfit,sans-serif}
+.sum .warn{color:#ffd2c7}
+.quote .btn{width:100%}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.steps div{background:#fff;border-radius:16px;padding:22px}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--turq);color:var(--sea);font:700 18px Outfit,sans-serif;margin-bottom:10px}
+
+footer{background:#082f40;color:#cfe6ee;padding:48px 0 30px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+footer h3{color:#fff;font-size:20px}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;color:#a9c7d2}
+.ofertas{background:var(--sand);padding:22px 0}
+.ofs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ofs::-webkit-scrollbar{display:none}
+.of{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--coral);color:#fff;min-height:220px}
+.of img{width:100%;height:100%;object-fit:cover}
+.of .tx{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.of h3{font-size:clamp(24px,3vw,34px);margin:0}
+.of p{margin:0}
+.of .btn{background:#fff;color:var(--coral);align-self:flex-start}
+@media(max-width:700px){.of{grid-template-columns:minmax(0,1fr)}.of img{aspect-ratio:16/9;height:auto}}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:#c9d6db;cursor:pointer;padding:0}
+.dots button.on{background:var(--coral)}
+.redes{display:flex;gap:10px;margin-top:10px}
+.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px}
+.cond div{border-left:4px solid var(--turq);padding:4px 0 4px 16px}
+.cond b{display:block;font:600 19px Outfit,sans-serif;color:var(--sea)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">tuapartamento<span>cartagena</span></a>
+  <nav>
+    <a href="#apartamentos">Apartamentos</a>
+    <a href="#como-reservar">Cómo reservar</a>
+    <a href="#contacto">Contacto</a>
+    <a class="btn" id="navwa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  </nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="bg" style="background-image:url('fotos/portovento-605/03.jpg')"></div>
+  <div class="wrap">
+    <h1>Frente al mar en Cartagena,<br>reservando directo con el dueño</h1>
+    <p class="lead">Apartamentos en Morros, La Boquilla: la única zona de Cartagena con edificios con salida directa a la playa y las playas más tranquilas. Sin comisiones de plataformas.</p>
+    <div class="row">
+      <a class="btn" href="#apartamentos">Ver apartamentos</a>
+      <a class="btn ghost" id="herowa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <div class="badges"><span>Salida directa a la playa</span><span>Piscinas con jacuzzi</span><span>Parqueadero gratis</span><span>RNT 107360</span></div>
+  </div>
+</div>
+
+<section class="ofertas" id="ofertas" hidden><div class="wrap">
+  <div class="ofs" id="ofs" tabindex="0" aria-label="Ofertas"></div>
+  <div class="dots" id="dots"></div>
+</div></section>
+
+<section class="seaband"><div class="wrap">
+  <h2>Por qué reservar directo</h2>
+  <p class="sub">Es el mismo apartamento que encuentras en Airbnb y Booking, pero hablas con nosotros desde el primer mensaje.</p>
+  <div class="why">
+    <div><b>0%</b><p>Sin tarifa de servicio de plataformas: pagas solo la noche, el aseo y la manilla del edificio.</p></div>
+    <div><b>1 chat</b><p>Te respondemos por WhatsApp, te confirmamos disponibilidad y te mandamos las instrucciones de llegada.</p></div>
+    <div><b>3 formas</b><p>Pagas por transferencia, con link de pago Wompi (tarjeta o PSE, sin recargo) o en efectivo.</p></div>
+  </div>
+</div></section>
+
+<section id="apartamentos"><div class="wrap">
+  <h2>Nuestros apartamentos</h2>
+  <p class="sub">Escoge el apartamento, mira las fotos y calcula tu estadía. La reserva se confirma por WhatsApp.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="detail sand" id="detalle"><div class="wrap" id="detin"></div></section>
+
+<section id="como-reservar"><div class="wrap">
+  <h2>Cómo reservar</h2>
+  <p class="sub">Así de sencillo, sin crear cuentas ni pagar comisiones.</p>
+  <div class="steps">
+    <div><h3>Cotiza</h3>Escoge fechas y número de personas en el cotizador del apartamento.</div>
+    <div><h3>Escríbenos</h3>El botón te abre WhatsApp con tu cotización lista. Te confirmamos disponibilidad.</div>
+    <div><h3>Separa</h3>Pagas por transferencia o link de pago Wompi y te enviamos la confirmación.</div>
+    <div><h3>Llega</h3>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</div>
+  </div>
+  <div class="cond">
+    <div><b>Anticipo</b>Separas tus fechas con mínimo el valor de una noche. El resto se paga antes de la llegada.</div>
+    <div><b>Cancelación</b>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo. Con menos tiempo, el anticipo no se devuelve.</div>
+    <div><b>Depósito</b>Al llegar se deja un depósito de $300.000 por daños, que se devuelve completo al salir si todo está en orden.</div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contacto"><div class="wrap">
+  <div class="cols">
+    <div><h3>Tu Apartamento Cartagena</h3>Apartamentos turísticos frente al mar. Un servicio de Tuparche, Inversiones Turísticas Epic S.A.S.</div>
+    <div><h3>Contacto</h3>WhatsApp: <a id="footwa" href="#" target="_blank" rel="noopener">+57 320 665 8668</a><br>Correo: tuparchecol@gmail.com<div class="redes" id="redes"></div></div>
+    <div><h3>Horarios</h3>Llegada desde las 2:00 p.m.<br>Salida hasta las 12:00 p.m.<br>Piscinas de 9:00 a.m. a 7:00 p.m.</div>
+  </div>
+  <div class="legal">Registro Nacional de Turismo RNT 107360. Precios en pesos colombianos con IVA incluido. Advertencia: la explotación y el abuso sexual de menores de edad en Colombia son castigados penal y administrativamente, conforme a las Leyes 679 de 2001 y 1336 de 2009.</div>
+</div></footer>
+
+<a class="wa" id="floatwa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="32" height="32" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.2-.2-.5-.3z"/></svg></a>
+
+<script src="ofertas.js"></script>
+<script>
+{
+const WA = '573206658668';
+const ASEO = 98000, MANILLA = 25000;
+
+// Para agregar otro apartamento: copiar el bloque y cambiar los datos.
+const APTOS = [{
+  id: 'portovento-605',
+  nombre: 'Portovento 605 · Frente al mar',
+  zona: 'Morros, La Boquilla, Cartagena',
+  edificio: 'Edificio Portovento, piso 6 (junto a Atabeira y Morros Epic)',
+  personas: 6, alcobas: 2, banos: 2, m2: 93,
+  base: 390000,
+  descripcion: 'Apartamento de 2 alcobas con balcón y vista al mar, en un edificio de 15 pisos con salida directa a la playa. La alcoba principal tiene cama king y baño propio; la segunda tiene dos camas dobles, y en la sala hay un sofá cama. Ideal para familias y grupos de hasta 6 personas que quieren playa tranquila, piscina y comida de mar cerca, a pocos minutos del aeropuerto y de la ciudad amurallada.',
+  servicios: ['Salida directa a la playa','5 piscinas con jacuzzi en la terraza','Sauna y turco','Gimnasio','Jardín','Balcón con vista al mar','Aire acondicionado','Wifi','Cocina equipada','Parqueadero privado gratis','Cerradura con clave (llegada autónoma)','Sofá cama'],
+  fotos: [
+    ['04','Sala'],['15','Comedor'],['02','Alcoba principal con cama king'],['09','Segunda alcoba'],['11','Baño'],
+    ['12','Piscina con vista al mar'],['03','Terraza y piscinas'],['01','Jacuzzi'],['07','Piscina'],['10','Piscina'],
+    ['08','Playa frente al edificio'],['06','Playa de Morros'],['13','Edificio'],['14','Piscina'],['05','Vista desde el balcón']
+  ],
+  portada: '03',
+  airbnb: 'https://www.airbnb.com.co/rooms/42687795',
+  // Precio por noche (con IVA). Fechas = noches, del día "desde" al día "hasta" inclusive.
+  temporadas: [
+    ['2026-12-13','2026-12-21',380000,'Diciembre'],
+    ['2026-12-22','2026-12-26',550000,'Navidad',3],
+    ['2026-12-27','2027-01-04',0,'Fin de año (ocupado)'],
+    ['2027-01-05','2027-01-08',650000,'Reyes',3],
+    ['2027-01-09','2027-01-10',700000,'Reyes',3],
+    ['2027-01-11','2027-01-11',600000,'Puente de Reyes',2],
+    ['2027-01-12','2027-01-15',480000,'Enero'],
+    ['2027-03-19','2027-03-19',450000,'Puente festivo',2],
+    ['2027-03-20','2027-03-27',650000,'Semana Santa',3],
+    ['2027-05-07','2027-05-09',450000,'Puente festivo',2],
+    ['2027-05-28','2027-05-30',450000,'Puente festivo',2],
+    ['2027-06-04','2027-06-06',450000,'Puente festivo',2],
+    ['2027-06-14','2027-07-18',520000,'Vacaciones de mitad de año'],
+    ['2027-08-13','2027-08-15',450000,'Puente festivo',2],
+    ['2027-10-29','2027-10-31',450000,'Puente festivo',2],
+    ['2027-12-01','2028-12-31',0,'Fechas aún no abiertas']
+  ]
+}];
+
+const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
+const foto = (a, f) => `fotos/${a.id}/${f}.jpg`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const fechaBonita = s => parse(s).toLocaleDateString('es-CO', {day:'numeric', month:'short'});
+
+for (const id of ['navwa','herowa','footwa','floatwa'])
+  document.getElementById(id).href = waLink('Hola, quiero información para reservar un apartamento en Cartagena.');
+
+document.getElementById('cards').innerHTML = APTOS.map(a => `
+  <a class="card" href="#${a.id}">
+    <img src="${foto(a, a.portada)}" alt="${esc(a.nombre)}" loading="lazy">
+    <div class="in"><h3>${esc(a.nombre)}</h3>
+    <p class="meta">${esc(a.zona)} · ${a.alcobas} alcobas · hasta ${a.personas} personas</p>
+    <div class="price">Desde ${fmt(a.base)} / noche</div></div>
+  </a>`).join('') + `<div class="card soon"><div><h3>Próximamente</h3>Más apartamentos frente al mar en Cartagena.</div></div>`;
+
+function noche(a, s) {
+  for (const t of a.temporadas) if (s >= t[0] && s <= t[1]) return {p: t[2], n: t[3], min: t[4] || 0};
+  return {p: a.base, n: 'Temporada regular', min: 0};
+}
+
+function cotizar(a) {
+  const li = document.getElementById('q-in').value, lo = document.getElementById('q-out').value;
+  const pax = +document.getElementById('q-pax').value;
+  const out = document.getElementById('q-sum'), btn = document.getElementById('q-wa');
+  let msg = `Hola, quiero reservar ${a.nombre}.`;
+  if (!li || !lo || lo <= li) {
+    out.innerHTML = '<div class="l">Escoge la fecha de llegada y de salida.</div>';
+    btn.href = waLink(msg); return;
+  }
+  const d = parse(li), fin = parse(lo); let total = 0, n = 0, ocupado = false; const lineas = {};
+  while (d < fin) {
+    const s = iso(d), x = noche(a, s);
+    if (!x.p) ocupado = true;
+    total += x.p; n++;
+    lineas[x.p] = (lineas[x.p] || 0) + 1;
+    d.setDate(d.getDate() + 1);
+  }
+  const llegada = parse(li), primera = noche(a, li);
+  let min = primera.min || ([5,6].includes(llegada.getDay()) ? 2 : 1);
+  const desc = n >= 28 ? .2 : n >= 7 ? .1 : 0;
+  const dto = Math.round(total * desc);
+  const manilla = MANILLA * pax;
+  const gran = total - dto + ASEO + manilla;
+  let h = Object.entries(lineas).map(([p, c]) => `<div class="l"><span>${c} noche${c>1?'s':''} × ${fmt(p)}</span><span>${fmt(p*c)}</span></div>`).join('');
+  if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${desc*100}%)</span><span>−${fmt(dto)}</span></div>`;
+  h += `<div class="l"><span>Aseo final</span><span>${fmt(ASEO)}</span></div>`;
+  h += `<div class="l"><span>Manilla del edificio (${pax} × ${fmt(MANILLA)})</span><span>${fmt(manilla)}</span></div>`;
+  h += `<div class="l t"><span>Total estimado</span><span>${fmt(gran)}</span></div>`;
+  if (ocupado) h = `<div class="l warn">Algunas de esas noches no están disponibles. Escríbenos y te proponemos otras fechas.</div>`;
+  else if (n < min) h += `<div class="l warn">Para esa fecha de llegada la estadía mínima es de ${min} noches.</div>`;
+  out.innerHTML = h;
+  msg += `\nLlegada: ${fechaBonita(li)}\nSalida: ${fechaBonita(lo)}\nNoches: ${n}\nPersonas: ${pax}` + (ocupado ? '' : `\nTotal estimado en la web: ${fmt(gran)}`) + `\n¿Está disponible?`;
+  btn.href = waLink(msg);
+}
+
+function detalle(a) {
+  const hoy = iso(new Date());
+  const tabla = a.temporadas.filter(t => t[1] >= hoy).map(t =>
+    `<tr><td>${esc(t[3])}</td><td>${fechaBonita(t[0])}${t[0]!==t[1] ? ' – ' + fechaBonita(t[1]) : ''}</td><td>${t[2] ? fmt(t[2]) : 'No disponible'}</td></tr>`).join('');
+  document.getElementById('detin').innerHTML = `
+    <p class="note"><a href="#apartamentos">← Todos los apartamentos</a></p>
+    <h2>${esc(a.nombre)}</h2>
+    <p class="sub" style="margin-bottom:20px">${esc(a.edificio)} · ${esc(a.zona)}</p>
+    <div class="gal" id="gal" tabindex="0">${a.fotos.map(f => `<figure><img src="${foto(a, f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>
+    <div class="galnav"><button id="gp" aria-label="Foto anterior">‹</button><button id="gn" aria-label="Foto siguiente">›</button></div>
+    <div class="two">
+      <div>
+        <div class="facts"><div><b>${a.personas}</b><span>personas</span></div><div><b>${a.alcobas}</b><span>alcobas</span></div><div><b>${a.banos}</b><span>baños</span></div><div><b>${a.m2} m²</b><span>de área</span></div></div>
+        <p>${esc(a.descripcion)}</p>
+        <h3>Lo que incluye</h3>
+        <ul class="am">${a.servicios.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        <h3>Precios por noche</h3>
+        <table><thead><tr><th>Temporada</th><th>Noches</th><th>Precio</th></tr></thead><tbody>
+          <tr><td>Temporada regular</td><td>Resto del año</td><td>${fmt(a.base)}</td></tr>${tabla}</tbody></table>
+        <p class="note">Precios por noche para todo el apartamento (hasta ${a.personas} personas), con IVA incluido. Se suman el aseo final (${fmt(ASEO)}) y la manilla del edificio (${fmt(MANILLA)} por persona, una sola vez). Descuento de 10% por 7 noches o más y de 20% por 28 noches o más. Estadía mínima: 1 noche llegando de domingo a jueves, 2 noches llegando viernes, sábado o en puente festivo y 3 noches en temporada alta.</p>
+        <p class="note">Mira las reseñas de nuestros huéspedes en <a href="${a.airbnb}" target="_blank" rel="noopener">Airbnb</a>.</p>
+      </div>
+      <form class="quote" id="q" onsubmit="return false">
+        <h3>Calcula tu estadía</h3>
+        <div class="grid2">
+          <div><label for="q-in">Llegada</label><input type="date" id="q-in" min="${hoy}"></div>
+          <div><label for="q-out">Salida</label><input type="date" id="q-out" min="${hoy}"></div>
+        </div>
+        <label for="q-pax">Personas</label>
+        <select id="q-pax">${Array.from({length: a.personas}, (_, i) => `<option value="${i+1}"${i===3?' selected':''}>${i+1}</option>`).join('')}</select>
+        <div class="sum" id="q-sum"></div>
+        <a class="btn" id="q-wa" href="#" target="_blank" rel="noopener">Pedir reserva por WhatsApp</a>
+        <p class="note" style="color:#cfe6ee;margin:10px 0 0">El total es un estimado. Te confirmamos disponibilidad y precio final por WhatsApp.</p>
+      </form>
+    </div>`;
+  for (const id of ['q-in','q-out','q-pax']) document.getElementById(id).addEventListener('input', () => cotizar(a));
+  document.getElementById('q-in').addEventListener('change', e => {
+    const o = document.getElementById('q-out'); o.min = e.target.value;
+    if (!o.value || o.value <= e.target.value) { const d = parse(e.target.value); d.setDate(d.getDate()+2); o.value = iso(d); }
+    cotizar(a);
+  });
+  const gal = document.getElementById('gal');
+  const mover = k => { const w = gal.querySelector('figure').offsetWidth + 10; gal.scrollBy({left: k*w, behavior: 'smooth'}); };
+  document.getElementById('gp').onclick = () => mover(-1);
+  document.getElementById('gn').onclick = () => mover(1);
+  gal.addEventListener('keydown', e => { if (e.key==='ArrowLeft') mover(-1); if (e.key==='ArrowRight') mover(1); });
+  cotizar(a);
+}
+
+function ruta() {
+  const a = APTOS.find(x => x.id === location.hash.slice(1));
+  const sec = document.getElementById('detalle');
+  if (a) { detalle(a); sec.classList.add('on'); document.title = a.nombre + ' · Tu Apartamento Cartagena'; sec.scrollIntoView(); }
+  else sec.classList.remove('on');
+}
+// Ofertas (se editan en ofertas.js)
+const hoyO = iso(new Date());
+const ofs = (window.OFERTAS || []).filter(o => (!o.desde || o.desde <= hoyO) && (!o.hasta || o.hasta >= hoyO));
+if (ofs.length) {
+  const cont = document.getElementById('ofs');
+  cont.innerHTML = ofs.map(o => `<div class="of">${o.imagen ? `<img src="${esc(o.imagen)}" alt="" loading="lazy">` : ''}
+    <div class="tx"><h3>${esc(o.titulo)}</h3><p>${esc(o.texto || '')}</p>
+    <a class="btn" href="${waLink(o.mensaje || o.titulo)}" target="_blank" rel="noopener">${esc(o.boton || 'Quiero esta oferta')}</a></div></div>`).join('');
+  document.getElementById('ofertas').hidden = false;
+  const dots = document.getElementById('dots');
+  if (ofs.length > 1) {
+    dots.innerHTML = ofs.map((_, i) => `<button aria-label="Oferta ${i+1}"></button>`).join('');
+    const ir = i => cont.scrollTo({left: i * cont.clientWidth, behavior: 'smooth'});
+    const marcar = () => { const i = Math.round(cont.scrollLeft / cont.clientWidth); [...dots.children].forEach((b, j) => b.classList.toggle('on', i === j)); return i; };
+    [...dots.children].forEach((b, i) => b.onclick = () => ir(i));
+    cont.addEventListener('scroll', marcar, {passive: true});
+    marcar();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let pausa = false;
+      cont.addEventListener('pointerenter', () => pausa = true);
+      cont.addEventListener('pointerleave', () => pausa = false);
+      setInterval(() => { if (!pausa) ir((marcar() + 1) % ofs.length); }, 6000);
+    }
+  }
+}
+
+// Redes sociales (se configuran en ofertas.js)
+const R = window.REDES || {};
+const iconos = {
+  facebook: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-3.6 0-5 2.6-5 5.3V8H6v4h3v11h5V12h3.6l.4-4z"/></svg>',
+  instagram: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'
+};
+document.getElementById('redes').innerHTML = Object.keys(iconos).filter(k => R[k]).map(k =>
+  `<a href="${esc(R[k])}" target="_blank" rel="noopener" aria-label="${k === 'facebook' ? 'Facebook' : 'Instagram'}">${iconos[k]}</a>`).join('');
+
+addEventListener('hashchange', ruta);
+ruta();
+}
+</script>
+</body>
+</html>
