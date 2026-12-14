@@ -7,7 +7,7 @@
 <meta name="description" content="Apartamentos frente al mar en Morros, La Boquilla, Cartagena. Reserva directo con el dueño por WhatsApp, sin comisiones de plataformas.">
 <meta property="og:title" content="Tu Apartamento Cartagena · Frente al mar en Morros">
 <meta property="og:description" content="Reserva directo con el dueño, sin comisiones. Morros, La Boquilla: salida directa a la playa, piscinas con jacuzzi y vista al mar.">
-<meta property="og:image" content="https://carlosmanrique964-code.github.io/tuparche-web/fotos/portovento-605/12.jpg">
+<meta property="og:image" content="https://carlosmanrique964-code.github.io/tuparche-web/fotos/portovento/12.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +66,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .detail.on{display:block}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;border-radius:16px}
 .gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;position:relative}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.gal img,.gal video,.gal iframe{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:0;background:#000;display:block}
 .gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,40,54,.75);color:#fff;font-size:14px;padding:4px 10px;border-radius:8px}
 .galnav{display:flex;gap:10px;justify-content:flex-end;margin:10px 0 0}
 .galnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--sea);font-size:22px;cursor:pointer}
@@ -139,7 +139,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding
 
 <main id="inicio">
 <div class="hero">
-  <div class="bg" style="background-image:url('fotos/portovento-605/12.jpg')"></div>
+  <div class="bg" style="background-image:url('fotos/portovento/12.jpg')"></div>
   <div class="wrap">
     <h1>Frente al mar en Cartagena,<br>reservando directo con el dueño</h1>
     <p class="lead">Apartamentos en Morros, La Boquilla: la única zona de Cartagena con edificios con salida directa a la playa y las playas más tranquilas. Sin comisiones de plataformas.</p>
@@ -210,14 +210,15 @@ const ASEO = 98000, MANILLA = 25000;
 
 // Para agregar otro apartamento: copiar el bloque y cambiar los datos.
 const APTOS = [{
-  id: 'portovento-605',
-  nombre: 'Portovento 605 · Frente al mar',
+  id: 'portovento',
+  nombre: 'Portovento · Frente al mar',
   zona: 'Morros, La Boquilla, Cartagena',
-  edificio: 'Edificio Portovento, piso 6 (junto a Atabeira y Morros Epic)',
+  edificio: 'Edificio Portovento (junto a Atabeira y Morros Epic)',
   personas: 6, alcobas: 2, banos: 2, m2: 93,
   base: 390000,
   descripcion: 'Apartamento de 2 alcobas con balcón y vista al mar, en un edificio de 15 pisos con salida directa a la playa. La alcoba principal tiene cama king y baño propio; la segunda tiene dos camas dobles, y en la sala hay un sofá cama. Ideal para familias y grupos de hasta 6 personas que quieren playa tranquila, piscina y comida de mar cerca, a pocos minutos del aeropuerto y de la ciudad amurallada.',
   servicios: ['Salida directa a la playa','5 piscinas con jacuzzi en la terraza','Sauna y turco','Gimnasio','Jardín','Balcón con vista al mar','Aire acondicionado','Wifi','Cocina equipada','Parqueadero privado gratis','Cerradura con clave (llegada autónoma)','Sofá cama'],
+  // Fotos: número de la foto en fotos/portovento/. Videos: nombre del .mp4 en videos/portovento/ o un enlace de YouTube.
   fotos: [
     ['04','Sala'],['15','Comedor'],['02','Alcoba principal con cama king'],['09','Segunda alcoba'],['11','Baño'],
     ['12','Piscina con vista al mar'],['03','Terraza y piscinas'],['01','Jacuzzi'],['07','Piscina'],['10','Piscina'],
@@ -248,6 +249,15 @@ const APTOS = [{
 
 const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
 const foto = (a, f) => `fotos/${a.id}/${f}.jpg`;
+const yt = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/); return m ? m[1] : ''; };
+const medio = (a, f) => {
+  const [src, cap] = f;
+  if (/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(src) && yt(src))
+    return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${yt(src)}" title="${esc(cap)}" allowfullscreen loading="lazy"></iframe><figcaption>${esc(cap)}</figcaption></figure>`;
+  if (/\.mp4$/i.test(src))
+    return `<figure><video src="videos/${a.id}/${esc(src)}" controls playsinline preload="metadata"></video><figcaption>${esc(cap)}</figcaption></figure>`;
+  return `<figure><img src="${foto(a, src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -313,7 +323,7 @@ function detalle(a) {
     <p class="note"><a href="#apartamentos">← Todos los apartamentos</a></p>
     <h2>${esc(a.nombre)}</h2>
     <p class="sub" style="margin-bottom:20px">${esc(a.edificio)} · ${esc(a.zona)}</p>
-    <div class="gal" id="gal" tabindex="0">${a.fotos.map(f => `<figure><img src="${foto(a, f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>
+    <div class="gal" id="gal" tabindex="0">${a.fotos.map(f => medio(a, f)).join('')}</div>
     <div class="galnav"><button id="gp" aria-label="Foto anterior">‹</button><button id="gn" aria-label="Foto siguiente">›</button></div>
     <div class="two">
       <div>

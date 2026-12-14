@@ -1,0 +1,3 @@
+Aquí van los videos del apartamento en .mp4 (ideal: 720p o 1080p, menos de 50 MB cada uno).
+Luego se agregan en index.html, en la lista "fotos" del apartamento, por ejemplo: ['recorrido.mp4','Recorrido por el apartamento'].
+También sirve un enlace de YouTube: ['https://youtu.be/XXXXXXXXXXX','Video del edificio'].
