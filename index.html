@@ -508,15 +508,14 @@ const APTOS = [{
   ocupado: []
 }, {
   id: 'morros-922',
-  oculto: true,   // quitar esta línea cuando estén los precios
   nombre: 'Morros 922 · Vista al amanecer',
   zona: 'Morros, La Boquilla, Cartagena',
   edificio: 'Edificio Morros 922',
   resumen: '1 alcoba con balcón y vista al amanecer',
   etiqueta: 'Nuevo',
-  personas: 4, alcobas: 1, banos: 2, m2: 0,
-  base: 0,   // PENDIENTE: precio por noche
-  aseo: 0,   // PENDIENTE
+  personas: 4, alcobas: 1, banos: 2,
+  base: 320000,
+  aseo: 80000,
   manilla: 20000,
   descripcion: 'Apartamento de 1 alcoba frente a la playa, con balcón privado con comedor y vista al amanecer. La alcoba es amplia y luminosa, con cama queen, aire acondicionado, baño privado y Smart TV; la sala-comedor tiene aire acondicionado, Smart TV, espacio de trabajo y un segundo baño. Cocina totalmente equipada, zona de lavandería con lavadora y secadora, wifi de alta velocidad y un parqueadero privado. El condominio Morros 922 tiene piscinas frente al mar, jacuzzi, sala de vapor, gimnasio, seguridad 24/7 y salida directa a Playa Azul, a menos de 5 minutos del aeropuerto y a 10 del centro histórico.',
   servicios: [['ola','Salida directa a la playa'],['piscina','2 piscinas frente al mar y jacuzzi'],['fuego','Sala de vapor'],['pesa','Gimnasio'],['sol','Balcón con comedor y vista al amanecer'],['copo','Aire acondicionado'],['wifi','Wifi de alta velocidad'],['cocina','Cocina equipada'],['lavadora','Lavadora y secadora'],['parqueo','Parqueadero privado gratis'],['llave','Llegada autónoma'],['escudo','Seguridad 24/7']],
@@ -529,8 +528,26 @@ const APTOS = [{
   portada: '01',
   airbnb: 'https://www.airbnb.com.co/rooms/1073145179633055225',
   resenas: '★ 4,79 · 62 reseñas en Airbnb',
-  horario: 'PENDIENTE. Piscinas de 7:00 a.m. a 7:00 p.m. No se permiten visitantes.',
-  temporadas: [],
+  horario: 'Llegada desde las 3:00 p.m. y salida hasta las 11:00 a.m. Llegada autónoma. Piscinas de 7:00 a.m. a 7:00 p.m. No se permiten visitantes.',
+  // Precios proporcionales a Portovento (base 320.000 vs 390.000)
+  temporadas: [
+    ['2026-12-13','2026-12-21',310000,'Diciembre'],
+    ['2026-12-22','2026-12-26',450000,'Navidad',3],
+    ['2026-12-27','2027-01-04',570000,'Fin de año',3],
+    ['2027-01-05','2027-01-08',530000,'Reyes',3],
+    ['2027-01-09','2027-01-10',570000,'Reyes',3],
+    ['2027-01-11','2027-01-11',490000,'Puente de Reyes',2],
+    ['2027-01-12','2027-01-15',390000,'Enero'],
+    ['2027-03-19','2027-03-19',370000,'Puente festivo',2],
+    ['2027-03-20','2027-03-27',530000,'Semana Santa',3],
+    ['2027-05-07','2027-05-09',370000,'Puente festivo',2],
+    ['2027-05-28','2027-05-30',370000,'Puente festivo',2],
+    ['2027-06-04','2027-06-06',370000,'Puente festivo',2],
+    ['2027-06-14','2027-07-18',430000,'Vacaciones de mitad de año'],
+    ['2027-08-13','2027-08-15',370000,'Puente festivo',2],
+    ['2027-10-29','2027-10-31',370000,'Puente festivo',2],
+    ['2027-12-01','2028-12-31',0,'Fechas aún no abiertas']
+  ],
   ocupado: []
 }].filter(a => !a.oculto);
 
