@@ -624,6 +624,13 @@ addEventListener('hashchange', () => { const a = APTOS.find(x => x.id === locati
 pintar(elegido());
 alScroll();
 
+// Fechas ocupadas que se leen solas del calendario de Airbnb (archivo ocupado.json, se actualiza cada 3 horas)
+fetch('ocupado.json?' + Date.now()).then(r => r.ok ? r.json() : []).then(lista => {
+  if (!Array.isArray(lista) || !lista.length) return;
+  APTOS[0].ocupado = [...(APTOS[0].ocupado || []), ...lista];
+  if (A === APTOS[0]) { pintarCal(); cotizar(); }
+}).catch(() => {});
+
 // ===== Ofertas (se editan en ofertas.js) =====
 const ofs = (window.OFERTAS || []).filter(o => (!o.desde || o.desde <= HOY) && (!o.hasta || o.hasta >= HOY));
 if (ofs.length) {

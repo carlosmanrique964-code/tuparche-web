@@ -2,7 +2,7 @@ name: Publicar página
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Traer fotos']
+    workflows: ['Traer fotos', 'Sincronizar calendario']
     types: [completed]
   push:
     branches: [main]
