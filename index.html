@@ -741,7 +741,7 @@ function ruta() {
   const a = APTOS.find(x => x.id === h);
   if (a) {
     $('v-inicio').hidden = true; $('v-apto').hidden = false; document.body.classList.add('det');
-    pintar(a); scrollTo(0, 0);
+    pintar(a); scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0));
   } else if (INICIO.includes(h)) {
     const vuelve = document.body.classList.contains('det');
     $('v-inicio').hidden = false; $('v-apto').hidden = true; document.body.classList.remove('det');
@@ -751,8 +751,10 @@ function ruta() {
   }
   alScroll();
 }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', ruta);
 ruta();
+addEventListener('load', () => { if (document.body.classList.contains('det')) scrollTo(0, 0); });
 
 // Fechas ocupadas que se leen solas del calendario de Airbnb (ocupado.json, se actualiza cada 3 horas)
 fetch('ocupado.json?' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
