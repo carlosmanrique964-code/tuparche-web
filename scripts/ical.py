@@ -1,10 +1,14 @@
-"""Lee calendarios iCal (URLs en la variable ICAL_URLS, una por línea) y escribe ocupado.json
-con las noches ocupadas: [["desde","hasta"], ...] ambas inclusive."""
+"""Lee calendarios iCal y escribe ocupado.json con las noches ocupadas de cada apartamento:
+{"id-del-apartamento": [["desde","hasta"], ...]} (ambas fechas inclusive).
+Variable ICAL_URLS: entradas separadas por espacio o salto de línea, cada una "id=URL".
+Una URL sin "id=" es del apartamento portovento."""
 import json, os, re, sys, urllib.request
 from datetime import date, timedelta
 
-rangos = []
-for url in [u.strip() for u in os.environ.get('ICAL_URLS', '').split() if u.strip()]:
+por_apto = {}
+for entrada in os.environ.get('ICAL_URLS', '').split():
+    apto, _, url = entrada.partition('=') if not entrada.startswith('http') else ('portovento', '', entrada)
+    rangos = por_apto.setdefault(apto, [])
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 calendario-web'})
     txt = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
     txt = re.sub(r'\r?\n[ \t]', '', txt)  # líneas plegadas
@@ -18,17 +22,19 @@ for url in [u.strip() for u in os.environ.get('ICAL_URLS', '').split() if u.stri
         if fin > ini:
             rangos.append([ini, fin - timedelta(days=1)])
 
-if not rangos and os.environ.get('ICAL_URLS'):
+if not any(por_apto.values()):
     print('Sin eventos: se deja el archivo como estaba'); sys.exit(0)
-rangos.sort()
-unidos = []
-for a, b in rangos:
-    if unidos and a <= unidos[-1][1] + timedelta(days=1):
-        unidos[-1][1] = max(unidos[-1][1], b)
-    else:
-        unidos.append([a, b])
 hoy = date.today() - timedelta(days=1)
-salida = [[a.isoformat(), b.isoformat()] for a, b in unidos if b >= hoy]
+salida = {}
+for apto, rangos in por_apto.items():
+    rangos.sort()
+    unidos = []
+    for a, b in rangos:
+        if unidos and a <= unidos[-1][1] + timedelta(days=1):
+            unidos[-1][1] = max(unidos[-1][1], b)
+        else:
+            unidos.append([a, b])
+    salida[apto] = [[a.isoformat(), b.isoformat()] for a, b in unidos if b >= hoy]
+    print(apto, len(salida[apto]), 'rangos ocupados')
 with open('ocupado.json', 'w') as f:
-    json.dump(salida, f, indent=0)
-print(len(salida), 'rangos ocupados')
+    json.dump(salida, f, indent=1)

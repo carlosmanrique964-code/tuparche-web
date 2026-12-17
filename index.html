@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu Apartamento Cartagena · Frente al mar en Morros</title>
-<meta name="description" content="Apartamento frente al mar en Morros, La Boquilla, Cartagena. Salida directa a la playa, piscinas con jacuzzi y vista al mar. Reserva directo por WhatsApp, sin comisiones.">
+<title>Tu Apartamento Cartagena · Apartamentos frente al mar en Morros</title>
+<meta name="description" content="Apartamentos de 1, 2 y más alcobas frente al mar en Morros, La Boquilla, Cartagena. Salida directa a la playa. Reserva directo por WhatsApp, sin comisiones.">
 <meta property="og:title" content="Tu Apartamento Cartagena · Frente al mar en Morros">
 <meta property="og:description" content="Reserva directo, sin comisiones. Morros, La Boquilla: salida directa a la playa, piscinas con jacuzzi y vista al mar.">
 <meta property="og:image" content="https://www.tuapartamentocartagena.com/fotos/portovento/12.jpg">
@@ -242,54 +242,154 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== Varios apartamentos ===== */
+.vista[hidden]{display:none!important}
+body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.dethead{padding:104px 0 26px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--mute);margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.dethead .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:15px;align-items:center}
+.dethead .meta a{color:var(--ink);font-weight:600}
+.filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin:30px 0 26px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2);min-height:24px;display:inline-flex;align-items:center}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fsel{display:flex;gap:10px;flex-wrap:wrap}
+.fsel label{display:flex;flex-direction:column;font:700 10px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);gap:4px}
+.fsel select{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:500 15px Manrope,sans-serif;color:var(--ink);background:#fff}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:30px 24px}
+.apto{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.apto .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+.apto img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.apto:hover img{transform:scale(1.05)}
+.apto .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--ink);font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.apto h3{margin:0;font-size:26px}
+.apto .sub{color:var(--mute);font-size:14px;margin:0}
+.apto .ft{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink2)}
+.apto .pr{font-size:15px;color:var(--ink2)}
+.apto .pr b{font:600 22px "Playfair Display",serif;color:var(--ink)}
+.apto.soon{border:1.5px dashed var(--line);border-radius:var(--r);align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:var(--mute);min-height:300px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.cuenta{font-size:14px;color:var(--mute);margin:0 0 14px}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
-  <a class="logo" href="#inicio">Tu Apartamento<small>Cartagena</small></a>
+  <a class="logo" href="#">Tu Apartamento<small>Cartagena</small></a>
   <nav>
-    <a href="#galeria">Galería</a>
-    <a href="#apartamento">El apartamento</a>
-    <a href="#precios">Precios</a>
+    <a href="#apartamentos">Apartamentos</a>
+    <a href="#por-que">Reserva directa</a>
     <a href="#ubicacion">Ubicación</a>
-    <a class="btn" href="#reservar">Reservar<span class="lg"> ahora</span></a>
+    <a href="#como-reservar">Cómo reservar</a>
+    <a class="btn" id="navbtn" href="#apartamentos">Ver<span class="lg"> apartamentos</span></a>
   </nav>
 </div></header>
 
-<main id="inicio">
+<main>
+<!-- ================= INICIO ================= -->
+<div class="vista" id="v-inicio">
 <div class="hero">
   <div class="bg" id="herobg"></div>
   <div class="wrap">
     <span class="eyebrow">Morros · La Boquilla · Cartagena</span>
     <h1>Despierta frente<br>al <em>mar Caribe</em></h1>
-    <p>Apartamento de dos alcobas con balcón y vista al mar, en un edificio con salida directa a la playa. Reserva directo con el dueño, sin comisiones.</p>
+    <p>Apartamentos de 1, 2 y más alcobas en edificios con salida directa a la playa. Reserva directo con los dueños, sin comisiones de plataformas.</p>
     <div class="row">
-      <a class="btn" href="#reservar">Ver disponibilidad</a>
+      <a class="btn" href="#apartamentos">Ver apartamentos</a>
       <a class="btn line" id="herowa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
-    <a class="pill" id="rating" href="#" target="_blank" rel="noopener">★ 4,48 · 62 reseñas en Airbnb</a>
   </div>
 </div>
-
-<div class="strip"><div class="wrap" id="strip"></div></div>
 
 <section class="ofertas" id="ofertas" hidden><div class="wrap">
   <div class="ofs" id="ofs" tabindex="0" aria-label="Ofertas"></div>
   <div class="dots" id="dots"></div>
 </div></section>
 
-<section id="galeria"><div class="wrap">
-  <div class="galhead reveal">
-    <div><span class="eyebrow">Galería</span><h2 style="margin:0">Un lugar para <em>descansar</em></h2></div>
-    <button class="btn dark" id="allph">Ver todas las fotos</button>
+<section id="apartamentos"><div class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Nuestros apartamentos</span>
+    <h2>Escoge tu lugar <em>frente al mar</em></h2>
+    <p class="lead">Todos en Morros, con salida directa a la playa. Filtra por alcobas y número de personas, mira las fotos y cotiza tus fechas.</p>
   </div>
-  <div class="mosaic reveal" id="mosaic"></div>
+  <div class="filtros" role="search">
+    <div class="chips" id="f-alc" aria-label="Alcobas">
+      <button class="chip" data-v="0" aria-pressed="true">Todos</button>
+      <button class="chip" data-v="1" aria-pressed="false">1 alcoba</button>
+      <button class="chip" data-v="2" aria-pressed="false">2 alcobas</button>
+      <button class="chip" data-v="3" aria-pressed="false">3 o más</button>
+    </div>
+    <div class="fsel">
+      <label>Huéspedes<select id="f-pax"><option value="0">Cualquiera</option><option value="2">2 o más</option><option value="4">4 o más</option><option value="6">6 o más</option><option value="8">8 o más</option></select></label>
+      <label>Ordenar<select id="f-ord"><option value="dest">Recomendados</option><option value="pmen">Menor precio</option><option value="pmay">Mayor precio</option><option value="pax">Más capacidad</option></select></label>
+    </div>
+  </div>
+  <p class="cuenta" id="cuenta" aria-live="polite"></p>
+  <div class="lista" id="lista"></div>
 </div></section>
 
-<section id="apartamento" style="padding-top:0"><div class="wrap two">
+<section class="dark" id="por-que"><div class="wrap">
+  <span class="eyebrow">Reserva directa</span>
+  <h2>Por qué reservar <em>con nosotros</em></h2>
+  <p class="lead">Son los mismos apartamentos que encuentras en Airbnb y Booking, pero hablas con nosotros desde el primer mensaje.</p>
+  <div class="why">
+    <div><b>0%</b><p>Sin tarifa de servicio de plataformas: pagas solo las noches, el aseo y la manilla del edificio.</p></div>
+    <div><b>1 chat</b><p>Te respondemos por WhatsApp, confirmamos disponibilidad y te enviamos las instrucciones de llegada.</p></div>
+    <div><b>3 formas</b><p>Pagas por transferencia, con link de pago Wompi (tarjeta o PSE, sin recargo) o en efectivo.</p></div>
+  </div>
+</div></section>
+
+<section id="ubicacion"><div class="wrap loc">
+  <div class="reveal">
+    <span class="eyebrow">Ubicación</span>
+    <h2>Morros, la playa <em>tranquila</em> de Cartagena</h2>
+    <p class="lead">La única zona de Cartagena con edificios con salida directa a la playa. Restaurantes de comida de mar a pocos pasos, cerca del aeropuerto y de la ciudad amurallada.</p>
+    <ul>
+      <li><span>Playa</span><span>Salida directa</span></li>
+      <li><span>Aeropuerto Rafael Núñez</span><span>≈ 10 min en carro</span></li>
+      <li><span>Ciudad amurallada</span><span>≈ 20 min en carro</span></li>
+      <li><span>La Boquilla, restaurantes de mar</span><span>≈ 5 min</span></li>
+    </ul>
+  </div>
+  <div class="map reveal"><iframe title="Mapa de Morros, La Boquilla" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.4649,-75.5015&z=14&output=embed"></iframe></div>
+</div></section>
+
+<section class="sand" id="como-reservar"><div class="wrap">
+  <span class="eyebrow">Cómo reservar</span>
+  <h2>Cuatro pasos, <em>sin crear cuentas</em></h2>
+  <div class="steps">
+    <div><i>01</i><h3>Escoge</h3><p>Busca el apartamento que te sirve y marca llegada y salida en su calendario.</p></div>
+    <div><i>02</i><h3>Escríbenos</h3><p>El botón abre WhatsApp con tu cotización lista. Confirmamos disponibilidad.</p></div>
+    <div><i>03</i><h3>Separa</h3><p>Pagas el anticipo por transferencia o link de pago Wompi y te enviamos la confirmación.</p></div>
+    <div><i>04</i><h3>Llega</h3><p>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</p></div>
+  </div>
+  <div class="conds" style="margin-top:48px">
+    <div><b>Anticipo</b><span>Separas tus fechas con mínimo el valor de una noche. El resto se paga antes de la llegada.</span></div>
+    <div><b>Cancelación</b><span>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo. Con menos tiempo, el anticipo no se devuelve.</span></div>
+    <div><b>Depósito</b><span>Al llegar se deja un depósito de $300.000 por daños, que se devuelve completo al salir si todo está en orden.</span></div>
+  </div>
+</div></section>
+</div>
+
+<!-- ================= APARTAMENTO ================= -->
+<div class="vista" id="v-apto" hidden>
+<div class="dethead"><div class="wrap">
+  <a class="back" href="#apartamentos">← Todos los apartamentos</a>
+  <h1 id="aptname" style="font-size:clamp(36px,5.4vw,64px)"></h1>
+  <div class="meta" id="aptmeta"></div>
+</div></div>
+
+<section id="galeria" style="padding-top:0;padding-bottom:0"><div class="wrap">
+  <div class="mosaic" id="mosaic"></div>
+</div></section>
+
+<div class="strip" style="margin-top:30px"><div class="wrap" id="strip"></div></div>
+
+<section id="apartamento"><div class="wrap two">
   <div>
     <span class="eyebrow">El apartamento</span>
-    <h2 id="aptname"></h2>
     <p class="desc" id="aptdesc"></p>
     <ul class="ams" id="ams"></ul>
     <div class="hr"></div>
@@ -298,7 +398,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
       <div><b>Anticipo</b><span>Separas tus fechas con mínimo el valor de una noche. El resto se paga antes de la llegada.</span></div>
       <div><b>Cancelación</b><span>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo. Con menos tiempo, el anticipo no se devuelve.</span></div>
       <div><b>Depósito</b><span>Al llegar se deja un depósito de $300.000 por daños, que se devuelve completo al salir si todo está en orden.</span></div>
-      <div><b>Horarios</b><span>Llegada desde las 2:00 p.m. y salida hasta las 12:00 m. Llegada autónoma con cerradura de clave. Piscinas de 9:00 a.m. a 7:00 p.m.</span></div>
+      <div><b>Horarios</b><span id="horario"></span></div>
     </div>
   </div>
   <aside class="book" id="reservar" aria-label="Reservar">
@@ -320,69 +420,31 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
 </div></section>
 
 <section class="sand" id="precios"><div class="wrap">
-  <div class="reveal">
-    <span class="eyebrow">Precios</span>
-    <h2>Tarifas por <em>temporada</em></h2>
-    <p class="lead">Precio por noche para todo el apartamento, con IVA incluido. Los mismos precios que en las plataformas, sin tarifa de servicio.</p>
-  </div>
+  <span class="eyebrow">Precios</span>
+  <h2>Tarifas por <em>temporada</em></h2>
+  <p class="lead">Precio por noche para todo el apartamento, con IVA incluido. Los mismos precios que en las plataformas, sin tarifa de servicio.</p>
   <div class="seasons" id="seasons"></div>
   <p class="fine" id="fine"></p>
 </div></section>
 
-<section class="dark"><div class="wrap">
-  <span class="eyebrow">Reserva directa</span>
-  <h2>Por qué reservar <em>con nosotros</em></h2>
-  <p class="lead">Es el mismo apartamento que encuentras en Airbnb y Booking, pero hablas con nosotros desde el primer mensaje.</p>
-  <div class="why">
-    <div><b>0%</b><p>Sin tarifa de servicio de plataformas: pagas solo las noches, el aseo y la manilla del edificio.</p></div>
-    <div><b>1 chat</b><p>Te respondemos por WhatsApp, confirmamos disponibilidad y te enviamos las instrucciones de llegada.</p></div>
-    <div><b>3 formas</b><p>Pagas por transferencia, con link de pago Wompi (tarjeta o PSE, sin recargo) o en efectivo.</p></div>
-  </div>
-</div></section>
-
-<section id="ubicacion"><div class="wrap loc">
-  <div class="reveal">
-    <span class="eyebrow">Ubicación</span>
-    <h2>Morros, la playa <em>tranquila</em> de Cartagena</h2>
-    <p class="lead">La única zona de Cartagena con edificios con salida directa a la playa. Restaurantes de comida de mar a pocos pasos, cerca del aeropuerto y de la ciudad amurallada.</p>
-    <ul>
-      <li><span>Playa</span><span>Salida directa</span></li>
-      <li><span>Aeropuerto Rafael Núñez</span><span>≈ 10 min en carro</span></li>
-      <li><span>Ciudad amurallada</span><span>≈ 20 min en carro</span></li>
-      <li><span>La Boquilla, restaurantes de mar</span><span>≈ 5 min</span></li>
-    </ul>
-  </div>
-  <div class="map reveal"><iframe title="Mapa de la ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.4649,-75.5015&z=14&output=embed"></iframe></div>
-</div></section>
-
-<section class="sand" id="como-reservar"><div class="wrap">
-  <span class="eyebrow">Cómo reservar</span>
-  <h2>Cuatro pasos, <em>sin crear cuentas</em></h2>
-  <div class="steps">
-    <div><i>01</i><h3>Escoge fechas</h3><p>Marca llegada y salida en el calendario y mira el total al instante.</p></div>
-    <div><i>02</i><h3>Escríbenos</h3><p>El botón abre WhatsApp con tu cotización lista. Confirmamos disponibilidad.</p></div>
-    <div><i>03</i><h3>Separa</h3><p>Pagas el anticipo por transferencia o link de pago Wompi y te enviamos la confirmación.</p></div>
-    <div><i>04</i><h3>Llega</h3><p>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</p></div>
-  </div>
-</div></section>
-
 <section id="otros" hidden><div class="wrap">
-  <span class="eyebrow">Más opciones</span>
-  <h2>Otros apartamentos</h2>
-  <div class="cards" id="cards"></div>
+  <span class="eyebrow">Más opciones en Morros</span>
+  <h2>Otros <em>apartamentos</em></h2>
+  <div class="lista" id="cards" style="margin-top:30px"></div>
 </div></section>
+</div>
 </main>
 
 <footer id="contacto"><div class="wrap">
   <div class="cols">
-    <div><h3>Tu Apartamento Cartagena</h3>Apartamento turístico frente al mar en Morros, La Boquilla. Un servicio de Tuparche · Inversiones Turísticas Epic S.A.S.</div>
+    <div><h3>Tu Apartamento Cartagena</h3>Apartamentos turísticos frente al mar en Morros, La Boquilla. Un servicio de Tuparche · Inversiones Turísticas Epic S.A.S.</div>
     <div><h3>Contacto</h3>WhatsApp: <a id="footwa" href="#" target="_blank" rel="noopener">+57 320 665 8668</a><br>Correo: tuparchecol@gmail.com<div class="redes" id="redes"></div></div>
     <div><h3>Horarios</h3>Llegada desde las 2:00 p.m.<br>Salida hasta las 12:00 m.<br>Piscinas de 9:00 a.m. a 7:00 p.m.</div>
   </div>
   <div class="legal">Registro Nacional de Turismo RNT 107360. Precios en pesos colombianos con IVA incluido. Advertencia: la explotación y el abuso sexual de menores de edad en Colombia son castigados penal y administrativamente, conforme a las Leyes 679 de 2001 y 1336 de 2009.</div>
 </div></footer>
 
-<div class="mbar" id="mbar"><div><b id="mbarp"></b><span>por noche · sin comisiones</span></div><a class="btn" href="#reservar">Ver fechas</a></div>
+<div class="mbar" id="mbar"><div><b id="mbarp"></b><span>por noche · sin comisiones</span></div><a class="btn" href="#reservar" id="mbarbtn">Ver fechas</a></div>
 
 <a class="wa" id="floatwa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.2-.2-.5-.3z"/></svg></a>
 
@@ -400,9 +462,9 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
 // ===== Datos que se cambian =====
 const PORTADA = 'fotos/portovento/portada.jpg';   // Foto de fondo de la portada
 const WA = '573206658668';
-const ASEO = 98000, MANILLA = 25000;
+const ASEO = 98000, MANILLA = 25000;   // valores por defecto (cada apartamento puede tener los suyos: aseo, manilla)
 
-// Para agregar otro apartamento: copiar el bloque y cambiar los datos.
+// Para agregar otro apartamento: copiar el bloque completo { ... }, ponerle otro id y cambiar los datos.
 const APTOS = [{
   id: 'portovento',
   nombre: 'Portovento · Frente al mar',
@@ -410,6 +472,8 @@ const APTOS = [{
   edificio: 'Edificio Portovento (junto a Atabeira y Morros Epic)',
   personas: 6, alcobas: 2, banos: 2, m2: 93,
   base: 390000,
+  destacado: true, etiqueta: 'Más reservado',
+  resumen: '2 alcobas con balcón y vista al mar',
   descripcion: 'Apartamento de 2 alcobas con balcón y vista al mar, en un edificio de 15 pisos con salida directa a la playa. La alcoba principal tiene cama king y baño propio; la segunda tiene dos camas dobles, y en la sala hay un sofá cama. Ideal para familias y grupos de hasta 6 personas que quieren playa tranquila, piscina y comida de mar cerca, a pocos minutos del aeropuerto y de la ciudad amurallada.',
   servicios: [['ola','Salida directa a la playa'],['piscina','Piscinas con jacuzzi en la terraza'],['fuego','Sauna y turco'],['pesa','Gimnasio'],['hoja','Jardín'],['sol','Balcón con vista al mar'],['copo','Aire acondicionado'],['wifi','Wifi'],['cocina','Cocina equipada'],['parqueo','Parqueadero privado gratis'],['llave','Llegada autónoma con clave'],['sofa','Sofá cama en la sala']],
   // Fotos: número de la foto en fotos/portovento/. Videos: nombre del .mp4 en videos/portovento/ o un enlace de YouTube.
@@ -442,7 +506,33 @@ const APTOS = [{
   ],
   // Noches ya reservadas por fuera (se bloquean en el calendario): ['desde','hasta'] inclusive.
   ocupado: []
-}];
+}, {
+  id: 'morros-922',
+  oculto: true,   // quitar esta línea cuando estén los precios
+  nombre: 'Morros 922 · Vista al amanecer',
+  zona: 'Morros, La Boquilla, Cartagena',
+  edificio: 'Edificio Morros 922',
+  resumen: '1 alcoba con balcón y vista al amanecer',
+  etiqueta: 'Nuevo',
+  personas: 4, alcobas: 1, banos: 2, m2: 0,
+  base: 0,   // PENDIENTE: precio por noche
+  aseo: 0,   // PENDIENTE
+  manilla: 20000,
+  descripcion: 'Apartamento de 1 alcoba frente a la playa, con balcón privado con comedor y vista al amanecer. La alcoba es amplia y luminosa, con cama queen, aire acondicionado, baño privado y Smart TV; la sala-comedor tiene aire acondicionado, Smart TV, espacio de trabajo y un segundo baño. Cocina totalmente equipada, zona de lavandería con lavadora y secadora, wifi de alta velocidad y un parqueadero privado. El condominio Morros 922 tiene piscinas frente al mar, jacuzzi, sala de vapor, gimnasio, seguridad 24/7 y salida directa a Playa Azul, a menos de 5 minutos del aeropuerto y a 10 del centro histórico.',
+  servicios: [['ola','Salida directa a la playa'],['piscina','2 piscinas frente al mar y jacuzzi'],['fuego','Sala de vapor'],['pesa','Gimnasio'],['sol','Balcón con comedor y vista al amanecer'],['copo','Aire acondicionado'],['wifi','Wifi de alta velocidad'],['cocina','Cocina equipada'],['lavadora','Lavadora y secadora'],['parqueo','Parqueadero privado gratis'],['llave','Llegada autónoma'],['escudo','Seguridad 24/7']],
+  fotos: [
+    ['01','Piscinas del edificio'],['03','Alcoba con cama queen'],['04','Balcón con comedor y vista al amanecer'],['09','Cocina abierta a la sala'],['18','Salida directa a la playa'],
+    ['02','Sala'],['07','Sala y comedor'],['10','Cocina equipada'],['11','Balcón'],['12','Alcoba con salida al balcón'],['13','Alcoba'],['14','Alcoba'],
+    ['15','Baño de la alcoba'],['16','Segundo baño'],['19','Lavadora y secadora'],['17','Balcón'],['22','Jardín frente al mar'],['05','Piscina'],
+    ['26','Piscinas'],['27','Piscinas'],['28','Piscinas y playa'],['25','Zona de piscinas'],['24','Terraza de la piscina'],['20','Entrada del edificio'],['21','Edificio'],['06','Sala'],['08','Sala'],['23','Entrada']
+  ],
+  portada: '01',
+  airbnb: 'https://www.airbnb.com.co/rooms/1073145179633055225',
+  resenas: '★ 4,79 · 62 reseñas en Airbnb',
+  horario: 'PENDIENTE. Piscinas de 7:00 a.m. a 7:00 p.m. No se permiten visitantes.',
+  temporadas: [],
+  ocupado: []
+}].filter(a => !a.oculto);
 
 // ===== Utilidades =====
 const $ = id => document.getElementById(id);
@@ -470,26 +560,53 @@ const ICON = {
   cocina:'<rect x="4" y="9" width="16" height="12" rx="2"/><path d="M4 13h16M8 5v2M12 4v3M16 5v2"/>',
   parqueo:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/>',
   llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/>',
+  lavadora:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2"/>',
+  escudo:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
   sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 11a2 2 0 0 1 2 2v1h14v-1a2 2 0 1 1 2 2v3H3v-3a2 2 0 0 1 0-4zM6 18v2M18 18v2"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.sol}</svg>`;
 
-const elegido = () => APTOS.find(x => x.id === location.hash.slice(1)) || APTOS[0];
 let A = APTOS[0];
+const OCC = {};   // fechas ocupadas leídas del calendario de Airbnb (ocupado.json)
+const aseoDe = a => a.aseo ?? ASEO, manillaDe = a => a.manilla ?? MANILLA;
 
-// ===== Enlaces de WhatsApp =====
 for (const id of ['herowa','footwa','floatwa'])
-  $(id).href = waLink('Hola, quiero información para reservar el apartamento en Cartagena.');
-
-// ===== Portada y encabezado =====
+  $(id).href = waLink('Hola, quiero información para reservar un apartamento frente al mar en Cartagena.');
 $('herobg').style.backgroundImage = `url('${PORTADA}')`;
+
+// ===== Encabezado y barra del celular =====
 const top = $('top'), mbar = $('mbar');
 const alScroll = () => {
-  top.classList.toggle('solid', scrollY > 60);
+  top.classList.toggle('solid', scrollY > 60 || document.body.classList.contains('det'));
   const r = $('reservar').getBoundingClientRect();
-  mbar.classList.toggle('on', scrollY > innerHeight * .7 && (r.top > innerHeight || r.bottom < 0));
+  mbar.classList.toggle('on', document.body.classList.contains('det') && scrollY > 300 && (r.top > innerHeight || r.bottom < 0));
 };
 addEventListener('scroll', alScroll, {passive: true});
+$('mbarbtn').onclick = e => { e.preventDefault(); $('reservar').scrollIntoView({behavior: 'smooth'}); };
+
+// ===== Lista de apartamentos con filtros =====
+const filtro = {alc: 0, pax: 0, ord: 'dest'};
+const tarjeta = a => `<a class="apto" href="#${a.id}">
+  <div class="ph"><img src="fotos/${a.id}/${a.portada}.jpg" alt="${esc(a.nombre)}" loading="lazy">${a.etiqueta ? `<span class="tag">${esc(a.etiqueta)}</span>` : ''}</div>
+  <div><h3>${esc(a.nombre)}</h3><p class="sub">${esc(a.resumen || a.zona)}</p></div>
+  <div class="ft"><span>${a.alcobas} alcoba${a.alcobas > 1 ? 's' : ''}</span><span>${a.banos} baño${a.banos > 1 ? 's' : ''}</span><span>Hasta ${a.personas} personas</span>${a.m2 ? `<span>${a.m2} m²</span>` : ''}</div>
+  <div class="pr">Desde <b>${fmt(a.base)}</b> / noche</div></a>`;
+function pintarLista() {
+  let l = APTOS.filter(a => (!filtro.alc || (filtro.alc === 3 ? a.alcobas >= 3 : a.alcobas === filtro.alc)) && a.personas >= filtro.pax);
+  const ords = {dest: (x, y) => (y.destacado ? 1 : 0) - (x.destacado ? 1 : 0), pmen: (x, y) => x.base - y.base, pmay: (x, y) => y.base - x.base, pax: (x, y) => y.personas - x.personas};
+  l.sort(ords[filtro.ord]);
+  $('cuenta').textContent = `${l.length} apartamento${l.length === 1 ? '' : 's'}`;
+  $('lista').innerHTML = (l.length ? l.map(tarjeta).join('') : '<p class="vacio">No hay apartamentos con esos filtros por ahora. Escríbenos por WhatsApp y te ayudamos a buscar.</p>')
+    + (filtro.alc || filtro.pax ? '' : '<div class="apto soon"><div><h3>Próximamente</h3><p class="sub">Más apartamentos frente al mar en Cartagena.</p></div></div>');
+}
+$('f-alc').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  filtro.alc = +b.dataset.v;
+  $('f-alc').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  pintarLista();
+});
+$('f-pax').onchange = e => { filtro.pax = +e.target.value; pintarLista(); };
+$('f-ord').onchange = e => { filtro.ord = e.target.value; pintarLista(); };
+pintarLista();
 
 // ===== Galería y visor =====
 const medios = a => a.fotos.map(([src, cap]) => {
@@ -514,12 +631,11 @@ addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return
 let tx = null;
 $('lbs').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
 $('lbs').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) paso(dx < 0 ? 1 : -1); tx = null; });
-$('allph').onclick = () => abrir(0);
 
 // ===== Calendario y cotizador =====
 const cal = {inD: null, outD: null, y: 0, m: 0, pax: 2};
 function noche(a, s) {
-  for (const [d, h] of a.ocupado || []) if (s >= d && s <= h) return {p: 0, n: 'Ocupado', min: 0};
+  for (const [d, h] of [...(a.ocupado || []), ...(OCC[a.id] || [])]) if (s >= d && s <= h) return {p: 0, n: 'Ocupado', min: 0};
   for (const t of a.temporadas) if (s >= t[0] && s <= t[1]) return {p: t[2], n: t[3], min: t[4] || 0};
   return {p: a.base, n: 'Temporada regular', min: 0};
 }
@@ -533,14 +649,13 @@ function pintarCal() {
   const hoyD = parse(HOY), tope = new Date(hoyD.getFullYear(), hoyD.getMonth() + 13, 1);
   const lim = inD && !outD ? maxSalida(inD) : null;
   let h = `<div class="mh"><button type="button" id="cprev" aria-label="Mes anterior" ${y === hoyD.getFullYear() && m === hoyD.getMonth() ? 'disabled' : ''}>‹</button>
-    <b>${(m => m[0].toUpperCase() + m.slice(1))(primero.toLocaleDateString('es-CO', {month: 'long'}))} ${y}</b>
+    <b>${(t => t[0].toUpperCase() + t.slice(1))(primero.toLocaleDateString('es-CO', {month: 'long'}))} ${y}</b>
     <button type="button" id="cnext" aria-label="Mes siguiente" ${new Date(y, m + 1, 1) >= tope ? 'disabled' : ''}>›</button></div>
     <div class="grid7">${['L','M','M','J','V','S','D'].map(d => `<div class="wd">${d}</div>`).join('')}`;
   h += '<div></div>'.repeat((primero.getDay() + 6) % 7);
   for (let d = 1; d <= dias; d++) {
     const s = iso(new Date(y, m, d)), x = noche(A, s), ok = libre(s);
     const comoSalida = lim && s > inD && s <= lim;
-    const activo = ok || comoSalida;
     const cls = ['d'];
     if (s < HOY) cls.push('past');
     else if (!ok && !comoSalida) cls.push('occ');
@@ -548,42 +663,40 @@ function pintarCal() {
     if (s === outD) cls.push('fin');
     if (inD && outD && s > inD && s < outD) cls.push('rng');
     const etiqueta = ok ? corto(x.p) : comoSalida ? 'salida' : s >= HOY ? (x.n === 'Fechas aún no abiertas' ? 'cerrado' : 'ocupado') : '';
-    h += `<button type="button" class="${cls.join(' ')}" data-s="${s}" ${activo ? '' : 'disabled'} aria-label="${bonita(s)}${ok ? ', ' + fmt(x.p) : ', no disponible'}"><span>${d}</span><small>${etiqueta}</small></button>`;
+    h += `<button type="button" class="${cls.join(' ')}" data-s="${s}" ${ok || comoSalida ? '' : 'disabled'} aria-label="${bonita(s)}${ok ? ', ' + fmt(x.p) : ', no disponible'}"><span>${d}</span><small>${etiqueta}</small></button>`;
   }
   $('cal').innerHTML = h + '</div><div class="leg"><span><i></i>Disponible</span><span><i class="lo"></i>Ocupado</span><span><i class="ls"></i>Tus fechas</span></div>';
   $('cprev').onclick = () => { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } pintarCal(); };
   $('cnext').onclick = () => { cal.m++; if (cal.m > 11) { cal.m = 0; cal.y++; } pintarCal(); };
   $('cal').querySelectorAll('.d:not(:disabled)').forEach(b => b.onclick = () => tocar(b.dataset.s));
 }
-
 function tocar(s) {
   if (cal.inD && !cal.outD && s > cal.inD && s <= maxSalida(cal.inD)) cal.outD = s;
   else if (libre(s)) { cal.inD = s; cal.outD = null; }
   pintarCal(); cotizar();
 }
-
 function cotizar() {
   const {inD, outD, pax} = cal;
   $('selin').querySelector('strong').textContent = inD ? fechaCorta(inD) : 'Escoger';
   $('selout').querySelector('strong').textContent = outD ? fechaCorta(outD) : 'Escoger';
-  $('selout').classList.toggle('act', !!inD && !outD);
   $('selin').classList.toggle('act', !inD);
+  $('selout').classList.toggle('act', !!inD && !outD);
   $('paxn').textContent = pax; $('paxt').textContent = pax === 1 ? '1 persona' : `${pax} personas`;
   $('pmenos').disabled = pax <= 1; $('pmas').disabled = pax >= A.personas;
   $('limpiar').hidden = !inD;
   const btn = $('bookwa'), sum = $('sum');
   if (!inD) { $('hint').textContent = 'Toca el día de llegada'; sum.innerHTML = ''; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre}. ¿Qué fechas tienen disponibles?`); return; }
-  if (!outD) { $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${minimo(inD)} noche${minimo(inD) > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
+  if (!outD) { const mn = minimo(inD); $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${mn} noche${mn > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
   let total = 0, n = 0; const lineas = {};
   for (let s = inD; s < outD; s = sumar(s, 1)) { const p = noche(A, s).p; total += p; n++; lineas[p] = (lineas[p] || 0) + 1; }
-  const min = minimo(inD);
-  const desc = n >= 28 ? .2 : n >= 7 ? .1 : 0, dto = Math.round(total * desc), manilla = MANILLA * pax;
-  const gran = total - dto + ASEO + manilla;
+  const min = minimo(inD), aseo = aseoDe(A), mani = manillaDe(A);
+  const desc = n >= 28 ? (A.dtoMes ?? .2) : n >= 7 ? (A.dtoSemana ?? .1) : 0, dto = Math.round(total * desc), manilla = mani * pax;
+  const gran = total - dto + aseo + manilla;
   $('hint').textContent = `${n} noche${n > 1 ? 's' : ''} · ${fechaCorta(inD)} – ${fechaCorta(outD)}`;
   let h = Object.entries(lineas).map(([p, c]) => `<div class="l"><span>${c} noche${c > 1 ? 's' : ''} × ${fmt(p)}</span><span>${fmt(p * c)}</span></div>`).join('');
-  if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${desc * 100}%)</span><span>−${fmt(dto)}</span></div>`;
-  h += `<div class="l"><span>Aseo final</span><span>${fmt(ASEO)}</span></div>`;
-  h += `<div class="l"><span>Manilla del edificio (${pax} × ${fmt(MANILLA)})</span><span>${fmt(manilla)}</span></div>`;
+  if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${Math.round(desc * 100)}%)</span><span>−${fmt(dto)}</span></div>`;
+  if (aseo) h += `<div class="l"><span>Aseo final</span><span>${fmt(aseo)}</span></div>`;
+  if (mani) h += `<div class="l"><span>Manilla del edificio (${pax} × ${fmt(mani)})</span><span>${fmt(manilla)}</span></div>`;
   h += `<div class="l t"><span>Total estimado</span><span>${fmt(gran)}</span></div>`;
   if (n < min) h += `<div class="l warn">Llegando ese día la estadía mínima es de ${min} noches.</div>`;
   sum.innerHTML = h;
@@ -594,41 +707,58 @@ $('pmenos').onclick = () => { cal.pax = Math.max(1, cal.pax - 1); cotizar(); };
 $('pmas').onclick = () => { cal.pax = Math.min(A.personas, cal.pax + 1); cotizar(); };
 $('limpiar').onclick = () => { cal.inD = cal.outD = null; pintarCal(); cotizar(); };
 
-// ===== Pintar el apartamento =====
+// ===== Página de cada apartamento =====
 function pintar(a) {
-  A = a;
-  M = medios(a);
-  $('rating').href = a.airbnb; $('rating').textContent = a.resenas;
-  $('strip').innerHTML = [[a.personas,'Huéspedes'],[a.alcobas,'Alcobas'],[a.banos,'Baños'],[a.m2 + ' m²','Área'],['0 m','A la playa']]
+  A = a; M = medios(a);
+  $('aptname').innerHTML = esc(a.nombre).replace('·', '<em>·</em>');
+  $('aptmeta').innerHTML = `<span>${esc(a.zona)}</span>${a.resenas ? `<a href="${esc(a.airbnb)}" target="_blank" rel="noopener">${esc(a.resenas)}</a>` : ''}`;
+  $('strip').innerHTML = [[a.personas,'Huéspedes'],[a.alcobas, a.alcobas > 1 ? 'Alcobas' : 'Alcoba'],[a.banos, a.banos > 1 ? 'Baños' : 'Baño'],a.m2 ? [a.m2 + ' m²','Área'] : null,['0 m','A la playa']].filter(Boolean)
     .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
   $('mosaic').innerHTML = M.slice(0, 5).map((m, i) => `<button type="button" data-i="${i}" aria-label="Ver foto: ${esc(m.cap)}">
     ${m.thumb ? `<img src="${esc(m.thumb)}" alt="${esc(m.cap)}" ${i ? 'loading="lazy"' : ''}>` : ''}${m.tipo !== 'img' ? '<span class="play">▶</span>' : ''}
-    ${i === 4 ? `<span class="more">+${M.length - 4} fotos</span>` : ''}</button>`).join('');
+    ${i === Math.min(4, M.length - 1) && M.length > 5 ? `<span class="more">Ver las ${M.length} fotos</span>` : ''}</button>`).join('');
   $('mosaic').querySelectorAll('button').forEach(b => b.onclick = () => abrir(+b.dataset.i));
-  $('aptname').innerHTML = esc(a.nombre).replace('·', '<em>·</em>');
   $('aptdesc').textContent = a.descripcion;
   $('ams').innerHTML = a.servicios.map(([k, t]) => `<li>${svg(k)}${esc(t)}</li>`).join('');
+  $('horario').textContent = a.horario || 'Llegada desde las 2:00 p.m. y salida hasta las 12:00 m. Llegada autónoma con cerradura de clave. Piscinas de 9:00 a.m. a 7:00 p.m.';
   $('fromp').textContent = fmt(a.base); $('mbarp').textContent = 'Desde ' + fmt(a.base); $('maxp').textContent = a.personas;
   const ts = a.temporadas.filter(t => t[1] >= HOY);
   $('seasons').innerHTML = `<div class="season"><small>Resto del año</small><h3>Temporada regular</h3><b>${fmt(a.base)}</b></div>` +
     ts.map(t => `<div class="season${t[2] ? '' : ' off'}"><small>${fechaCorta(t[0])}${t[0] !== t[1] ? ' – ' + fechaCorta(t[1]) : ''}</small><h3>${esc(t[3])}</h3><b>${t[2] ? fmt(t[2]) : 'No disponible'}</b></div>`).join('');
-  $('fine').textContent = `Se suman el aseo final (${fmt(ASEO)}) y la manilla del edificio (${fmt(MANILLA)} por persona, una sola vez). Descuento de 10% por 7 noches o más y de 20% por 28 noches o más. Estadía mínima: 1 noche llegando de domingo a jueves, 2 noches llegando viernes, sábado o en puente festivo, y 3 noches en temporada alta.`;
-  const hoyD = parse(HOY); cal.y = hoyD.getFullYear(); cal.m = hoyD.getMonth(); cal.inD = cal.outD = null; cal.pax = Math.min(cal.pax, a.personas);
+  $('fine').textContent = `Se suman el aseo final (${fmt(aseoDe(a))})${manillaDe(a) ? ` y la manilla del edificio (${fmt(manillaDe(a))} por persona, una sola vez)` : ''}. Descuento de ${Math.round((a.dtoSemana ?? .1) * 100)}% por 7 noches o más y de ${Math.round((a.dtoMes ?? .2) * 100)}% por 28 noches o más. ${a.minimos || 'Estadía mínima: 1 noche llegando de domingo a jueves, 2 noches llegando viernes, sábado o en puente festivo, y 3 noches en temporada alta.'}`;
+  const hoyD = parse(HOY); cal.y = hoyD.getFullYear(); cal.m = hoyD.getMonth(); cal.inD = cal.outD = null; cal.pax = Math.min(2, a.personas);
   pintarCal(); cotizar();
   const otros = APTOS.filter(x => x !== a);
   $('otros').hidden = !otros.length;
-  $('cards').innerHTML = otros.map(x => `<a class="card" href="#${x.id}"><img src="fotos/${x.id}/${x.portada}.jpg" alt="${esc(x.nombre)}" loading="lazy"><h3>${esc(x.nombre)}</h3><p>${esc(x.zona)} · desde ${fmt(x.base)} / noche</p></a>`).join('');
-  document.title = APTOS.length > 1 ? `${a.nombre} · Tu Apartamento Cartagena` : 'Tu Apartamento Cartagena · Frente al mar en Morros';
+  $('cards').innerHTML = otros.map(tarjeta).join('');
+  document.title = `${a.nombre} · Tu Apartamento Cartagena`;
 }
-addEventListener('hashchange', () => { const a = APTOS.find(x => x.id === location.hash.slice(1)); if (a && a !== A) { pintar(a); $('apartamento').scrollIntoView(); } });
-pintar(elegido());
-alScroll();
 
-// Fechas ocupadas que se leen solas del calendario de Airbnb (archivo ocupado.json, se actualiza cada 3 horas)
-fetch('ocupado.json?' + Date.now()).then(r => r.ok ? r.json() : []).then(lista => {
-  if (!Array.isArray(lista) || !lista.length) return;
-  APTOS[0].ocupado = [...(APTOS[0].ocupado || []), ...lista];
-  if (A === APTOS[0]) { pintarCal(); cotizar(); }
+// ===== Navegación entre la portada y cada apartamento =====
+const INICIO = ['', 'inicio', 'apartamentos', 'por-que', 'ubicacion', 'como-reservar', 'contacto'];
+function ruta() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const a = APTOS.find(x => x.id === h);
+  if (a) {
+    $('v-inicio').hidden = true; $('v-apto').hidden = false; document.body.classList.add('det');
+    pintar(a); scrollTo(0, 0);
+  } else if (INICIO.includes(h)) {
+    const vuelve = document.body.classList.contains('det');
+    $('v-inicio').hidden = false; $('v-apto').hidden = true; document.body.classList.remove('det');
+    document.title = 'Tu Apartamento Cartagena · Apartamentos frente al mar en Morros';
+    if (h && vuelve) requestAnimationFrame(() => $(h)?.scrollIntoView());
+    else if (!h) scrollTo(0, 0);
+  }
+  alScroll();
+}
+addEventListener('hashchange', ruta);
+ruta();
+
+// Fechas ocupadas que se leen solas del calendario de Airbnb (ocupado.json, se actualiza cada 3 horas)
+fetch('ocupado.json?' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  if (Array.isArray(d)) OCC[APTOS[0].id] = d; else Object.assign(OCC, d);
+  if (document.body.classList.contains('det')) { pintarCal(); cotizar(); }
 }).catch(() => {});
 
 // ===== Ofertas (se editan en ofertas.js) =====
