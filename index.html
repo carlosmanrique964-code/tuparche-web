@@ -2,209 +2,396 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu Apartamento Cartagena · Frente al mar en Morros</title>
-<meta name="description" content="Apartamentos frente al mar en Morros, La Boquilla, Cartagena. Reserva directo con el dueño por WhatsApp, sin comisiones de plataformas.">
+<meta name="description" content="Apartamento frente al mar en Morros, La Boquilla, Cartagena. Salida directa a la playa, piscinas con jacuzzi y vista al mar. Reserva directo por WhatsApp, sin comisiones.">
 <meta property="og:title" content="Tu Apartamento Cartagena · Frente al mar en Morros">
-<meta property="og:description" content="Reserva directo con el dueño, sin comisiones. Morros, La Boquilla: salida directa a la playa, piscinas con jacuzzi y vista al mar.">
+<meta property="og:description" content="Reserva directo, sin comisiones. Morros, La Boquilla: salida directa a la playa, piscinas con jacuzzi y vista al mar.">
 <meta property="og:image" content="https://www.tuapartamentocartagena.com/fotos/portovento/12.jpg">
+<meta name="theme-color" content="#0f2a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2a33'/%3E%3Cpath d='M5 20c3 0 3-3 5.5-3s2.5 3 5.5 3 3-3 5.5-3 2.5 3 5.5 3' stroke='%23d9774b' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sea:#0b4a63;--sea2:#0e6f8a;--turq:#3cc7c2;--sand:#f6efe3;--coral:#ff6b4a;--ink:#10232c;--mute:#4f6570;--bg:#fff;--card:#fff;--line:#e3e9ec}
+:root{--ink:#0f2a33;--ink2:#1d3d48;--sea:#0e5a6b;--sun:#d9774b;--sun2:#c4643a;--sand:#f5f0e9;--sand2:#ebe3d7;--mute:#5d6f75;--line:#e2dcd2;--white:#fff;--r:18px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(34px,6vw,58px);font-weight:700}
-h2{font-size:clamp(28px,4vw,42px);font-weight:600}
-h3{font-size:22px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7.4vw,92px)}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:clamp(24px,2.4vw,30px)}
+em{font-style:italic;color:var(--sun)}
 a{color:inherit}
 img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:10;background:var(--sea);color:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{font:700 24px Outfit,sans-serif;text-decoration:none;letter-spacing:.2px}
-.logo span{color:var(--turq)}
-nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:500;opacity:.92}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;border:2px solid currentColor}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
-nav .btn{min-height:40px;padding:0 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.eyebrow{font:600 12px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin:0 0 18px;display:block}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:620px}
+section{padding:clamp(64px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--sun);color:#fff;font:600 15px Manrope,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--sun2)}
+.btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn.line:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* Encabezado */
+header.top{position:fixed;top:0;left:0;right:0;z-index:30;color:#fff;transition:background .3s,box-shadow .3s,color .3s}
+header.top.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{text-decoration:none;font:500 26px/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.logo small{display:block;font:600 10px/1 Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:5px;opacity:.8}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.02em}
+nav a:not(.btn){opacity:.9}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 @media(max-width:900px){nav a:not(.btn){display:none}}
-@media(max-width:600px){.logo{font-size:18px}.lg{display:none}nav .btn{padding:0 14px}}
+@media(max-width:600px){.logo{font-size:21px}.lg{display:none}nav .btn{padding:0 16px}}
 
-.hero{position:relative;color:#fff;background:var(--sea)}
-.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;filter:saturate(1.05)}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,40,54,.86) 0%,rgba(6,40,54,.55) 50%,rgba(6,40,54,.1) 100%)}
-.hero .wrap{position:relative;padding:clamp(70px,13vw,150px) 20px clamp(60px,10vw,120px)}
-.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:560px;margin:0 0 26px}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:14px}
+/* Portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:42% 60%/cover no-repeat;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,37,.45) 0%,rgba(10,30,37,0) 30%,rgba(10,30,37,.15) 55%,rgba(10,30,37,.82) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:clamp(40px,7vw,80px)}
+.hero .eyebrow{color:#f3c9b4}
+.hero h1{max-width:900px;margin-bottom:.3em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 em{color:#f3c9b4}
+.hero p{font-size:clamp(17px,1.7vw,20px);max-width:560px;margin:0 0 30px;opacity:.95}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:14px;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.hero .bg{animation:none;transform:none}html{scroll-behavior:auto}}
 
-section{padding:clamp(56px,8vw,96px) 0}
-.sand{background:var(--sand)}
-.seaband{background:var(--sea);color:#fff}
-.sub{color:var(--mute);max-width:640px;margin:0 0 34px}
-.seaband .sub{color:#cfe6ee}
+/* Datos rápidos */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.strip div{padding:26px 10px;text-align:center;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:500 34px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.strip span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.strip div:nth-child(3){border-right:0}.strip div:nth-child(n+4){border-top:1px solid var(--line)}.strip div:nth-child(5){border-right:0}}
 
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-.why b{display:block;font:600 40px Outfit,sans-serif;color:var(--turq)}
-.why p{margin:6px 0 0;color:#d7ebf1}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(11,74,99,.12);text-decoration:none;display:flex;flex-direction:column}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.card .in{padding:18px 20px 22px}
-.card .meta{color:var(--mute);font-size:15px;margin:0 0 10px}
-.card .price{font:600 20px Outfit,sans-serif;color:var(--sea2)}
-.card.soon{border:2px dashed var(--line);box-shadow:none;align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:var(--mute);min-height:280px}
-
-.detail{display:none}
-.detail.on{display:block}
-.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;border-radius:16px}
-.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;position:relative}
-.gal img,.gal video,.gal iframe{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:0;background:#000;display:block}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,40,54,.75);color:#fff;font-size:14px;padding:4px 10px;border-radius:8px}
-.galnav{display:flex;gap:10px;justify-content:flex-end;margin:10px 0 0}
-.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--sea);font-size:22px;cursor:pointer}
-.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:34px}
-@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}
-@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.facts div{background:var(--sand);border-radius:12px;padding:12px 14px}
-.facts b{display:block;font:600 24px Outfit,sans-serif;color:var(--sea)}
-.facts span{font-size:14px;color:var(--mute)}
-ul.am{columns:2;column-gap:28px;padding-left:20px;margin:0 0 24px}
-@media(max-width:520px){ul.am{columns:1}}
-ul.am li{margin:0 0 6px;break-inside:avoid}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-td:last-child,th:last-child{text-align:right;white-space:nowrap}
-.note{font-size:14px;color:var(--mute)}
-
-.quote{background:var(--sea);color:#fff;border-radius:20px;padding:26px;position:sticky;top:84px}
-@media(max-width:880px){.quote{position:static}}
-.quote label{display:block;font-size:14px;margin:0 0 4px;color:#cfe6ee}
-.quote input,.quote select{width:100%;min-height:48px;border-radius:10px;border:0;padding:0 12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
-.sum{background:rgba(255,255,255,.08);border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
-.sum .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.sum .t{border-top:1px solid rgba(255,255,255,.25);margin-top:6px;padding-top:8px;font:600 20px Outfit,sans-serif}
-.sum .warn{color:#ffd2c7}
-.quote .btn{width:100%}
-
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
-.steps div{background:#fff;border-radius:16px;padding:22px}
-.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--turq);color:var(--sea);font:700 18px Outfit,sans-serif;margin-bottom:10px}
-
-footer{background:#082f40;color:#cfe6ee;padding:48px 0 30px;font-size:15px}
-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
-footer h3{color:#fff;font-size:20px}
-footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px;color:#a9c7d2}
-.ofertas{background:var(--sand);padding:22px 0}
+/* Ofertas */
+.ofertas{padding:clamp(36px,5vw,56px) 0 0}
 .ofs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ofs::-webkit-scrollbar{display:none}
-.of{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--coral);color:#fff;min-height:220px}
+.of{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff;min-height:240px}
 .of img{width:100%;height:100%;object-fit:cover}
-.of .tx{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.of h3{font-size:clamp(24px,3vw,34px);margin:0}
-.of p{margin:0}
-.of .btn{background:#fff;color:var(--coral);align-self:flex-start}
+.of .tx{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.of h3{font-size:clamp(28px,3.4vw,40px);margin:0}
+.of p{margin:0;opacity:.85}
+.of .btn{align-self:flex-start;margin-top:6px}
 @media(max-width:700px){.of{grid-template-columns:minmax(0,1fr)}.of img{aspect-ratio:16/9;height:auto}}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.dots button{width:12px;height:12px;border-radius:50%;border:0;background:#c9d6db;cursor:pointer;padding:0}
-.dots button.on{background:var(--coral)}
-.redes{display:flex;gap:10px;margin-top:10px}
-.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
-.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px}
-.cond div{border-left:4px solid var(--turq);padding:4px 0 4px 16px}
-.cond b{display:block;font:600 19px Outfit,sans-serif;color:var(--sea)}
-.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dots button{width:28px;height:4px;border-radius:2px;border:0;background:var(--sand2);cursor:pointer;padding:0}
+.dots button.on{background:var(--sun)}
+
+/* Galería */
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(150px,20vw,260px));gap:10px;border-radius:var(--r);overflow:hidden}
+.mosaic button{all:unset;cursor:pointer;position:relative;overflow:hidden;background:var(--sand)}
+.mosaic button:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mosaic button:hover img{transform:scale(1.04)}
+.mosaic button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.mosaic .more{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--ink);font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+@media(max-width:700px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:56vw 34vw}.mosaic button:first-child{grid-column:span 2;grid-row:auto}.mosaic button:nth-child(n+4){display:none}}
+.play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:42px;background:rgba(0,0,0,.25)}
+
+/* Visor */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,20,25,.96);display:none;flex-direction:column;color:#fff}
+.lb.on{display:flex}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
+.lb .stage{flex:1;display:grid;place-items:center;padding:0 clamp(8px,6vw,80px) 20px;min-height:0;touch-action:pan-y}
+.lb img,.lb video,.lb iframe{max-width:100%;max-height:100%;border:0;border-radius:6px}
+.lb iframe{width:min(100%,1100px);aspect-ratio:16/9;height:auto}
+.lb .cap{text-align:center;padding:0 20px 18px;font:500 22px "Cormorant Garamond",serif}
+.lb button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:14px}.lb .next{right:14px}
+@media(max-width:700px){.lb .nav{top:auto;bottom:16px;transform:none}}
+
+/* Detalle y reserva */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:960px){.two{grid-template-columns:minmax(0,1fr)}}
+.desc{font-size:17px;color:var(--ink2)}
+.ams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:26px 0 40px;padding:0;list-style:none}
+@media(max-width:520px){.ams{grid-template-columns:minmax(0,1fr)}}
+.ams li{display:flex;align-items:center;gap:14px;font-size:15px}
+.ams svg{flex:0 0 26px;width:26px;height:26px;stroke:var(--sea);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hr{height:1px;background:var(--line);margin:40px 0}
+.conds{display:grid;gap:22px}
+.conds div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;font-size:15px;color:var(--ink2)}
+.conds b{font:500 22px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+@media(max-width:520px){.conds div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.book{position:sticky;top:92px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 60px -30px rgba(15,42,51,.35)}
+@media(max-width:960px){.book{position:static}}
+.book .from{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.book .from b{font:600 30px/1 "Cormorant Garamond",serif}
+.book .from span{color:var(--mute);font-size:14px}
+.sel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.sel div{padding:10px 14px}
+.sel div+div{border-left:1px solid var(--line)}
+.sel small{display:block;font:700 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sel strong{font-weight:600;font-size:15px}
+.sel .act{background:var(--sand)}
+.hint{font-size:14px;color:var(--sea);margin:0 0 8px;font-weight:600;min-height:22px}
+.cal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal .mh b{font:600 22px "Cormorant Garamond",serif;text-transform:capitalize}
+.cal .mh button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.cal .mh button:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0}
+.grid7 .wd{font-size:11px;font-weight:700;color:var(--mute);text-align:center;padding:6px 0}
+.d{all:unset;box-sizing:border-box;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:600;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.d small{font-size:9.5px;font-weight:500;color:var(--mute);line-height:1.1}
+.d:disabled{cursor:default;color:#c3c8ca;text-decoration:line-through;text-decoration-color:#d6dadb}
+.d:disabled small{visibility:hidden}
+.d.past{text-decoration:none}
+.d:not(:disabled):hover span{background:var(--sand)}
+.d span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;margin-bottom:-2px}
+.d.rng{background:var(--sand)}
+.d.ini{background:linear-gradient(90deg,transparent 50%,var(--sand) 50%)}
+.d.fin{background:linear-gradient(90deg,var(--sand) 50%,transparent 50%)}
+.d.ini.fin{background:none}
+.d.ini span,.d.fin span{background:var(--ink)!important;color:#fff}
+.d:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+.pax{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;margin:14px 0}
+.pax small{display:block;font:700 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pax .st{display:flex;align-items:center;gap:14px;font-weight:600}
+.pax button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.pax button:disabled{opacity:.3;cursor:default}
+.sum{font-size:14.5px;margin:6px 0 16px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--ink2)}
+.sum .t{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:700;font-size:17px;color:var(--ink)}
+.sum .warn{color:var(--sun2);font-weight:600}
+.book .btn{width:100%}
+.book .note{font-size:12.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+.clear{all:unset;cursor:pointer;font-size:13px;text-decoration:underline;color:var(--mute)}
+
+/* Temporadas */
+.sand{background:var(--sand)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:34px}
+.season{background:#fff;border-radius:16px;padding:20px 22px}
+.season small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.season h3{font-size:24px;margin:6px 0 4px}
+.season b{font:600 22px "Cormorant Garamond",serif;color:var(--sea)}
+.season.off b{color:var(--mute)}
+.fine{font-size:14px;color:var(--mute);max-width:820px;margin-top:26px}
+
+/* Por qué directo */
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#b9c9ce}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{border-top:1px solid rgba(255,255,255,.2);padding-top:22px}
+.why b{display:block;font:500 54px/1 "Cormorant Garamond",serif;color:#f3c9b4;margin-bottom:12px}
+.why p{margin:0;color:#c9d6da}
+
+/* Ubicación */
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.loc{grid-template-columns:minmax(0,1fr)}}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+.map iframe{width:100%;height:100%;border:0}
+.loc ul{list-style:none;padding:0;margin:24px 0 0}
+.loc li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.loc li span:last-child{color:var(--mute);white-space:nowrap}
+
+/* Pasos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps i{display:block;font:italic 500 42px/1 "Cormorant Garamond",serif;color:var(--sun);margin-bottom:10px}
+.steps h3{font-size:26px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+
+/* Otros apartamentos */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;margin-top:34px}
+.card{text-decoration:none}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:var(--r)}
+.card h3{margin:14px 0 2px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+
+footer{background:#0a1f26;color:#b9c9ce;padding:64px 0 110px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+@media(max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:26px}
+footer a{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:12.5px;color:#8ea4ab}
+.redes{display:flex;gap:10px;margin-top:14px}
+.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mbar{display:none}
+@media(max-width:960px){
+  .wa{bottom:86px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar b{font:600 22px/1 "Cormorant Garamond",serif}
+  .mbar span{display:block;font-size:12px;color:var(--mute)}
+  .mbar .btn{min-height:46px;padding:0 22px}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#inicio">tuapartamento<span>cartagena</span></a>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#inicio">Tu Apartamento<small>Cartagena</small></a>
   <nav>
-    <a href="#apartamentos">Apartamentos</a>
-    <a href="#como-reservar">Cómo reservar</a>
-    <a href="#contacto">Contacto</a>
-    <a class="btn" id="navwa" href="#" target="_blank" rel="noopener">Reservar<span class="lg"> por WhatsApp</span></a>
+    <a href="#galeria">Galería</a>
+    <a href="#apartamento">El apartamento</a>
+    <a href="#precios">Precios</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a class="btn" href="#reservar">Reservar<span class="lg"> ahora</span></a>
   </nav>
 </div></header>
 
 <main id="inicio">
 <div class="hero">
-  <div class="bg" style="background-image:url('fotos/portovento/12.jpg')"></div>
+  <div class="bg" id="herobg"></div>
   <div class="wrap">
-    <h1>Frente al mar en Cartagena,<br>reservando directo con el dueño</h1>
-    <p class="lead">Apartamentos en Morros, La Boquilla: la única zona de Cartagena con edificios con salida directa a la playa y las playas más tranquilas. Sin comisiones de plataformas.</p>
+    <span class="eyebrow">Morros · La Boquilla · Cartagena</span>
+    <h1>Despierta frente<br>al <em>mar Caribe</em></h1>
+    <p>Apartamento de dos alcobas con balcón y vista al mar, en un edificio con salida directa a la playa. Reserva directo con el dueño, sin comisiones.</p>
     <div class="row">
-      <a class="btn" href="#apartamentos">Ver apartamentos</a>
-      <a class="btn ghost" id="herowa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn" href="#reservar">Ver disponibilidad</a>
+      <a class="btn line" id="herowa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
-    <div class="badges"><span>Salida directa a la playa</span><span>Piscinas con jacuzzi</span><span>Parqueadero gratis</span><span>RNT 107360</span></div>
+    <a class="pill" id="rating" href="#" target="_blank" rel="noopener">★ 4,48 · 62 reseñas en Airbnb</a>
   </div>
 </div>
+
+<div class="strip"><div class="wrap" id="strip"></div></div>
 
 <section class="ofertas" id="ofertas" hidden><div class="wrap">
   <div class="ofs" id="ofs" tabindex="0" aria-label="Ofertas"></div>
   <div class="dots" id="dots"></div>
 </div></section>
 
-<section class="seaband"><div class="wrap">
-  <h2>Por qué reservar directo</h2>
-  <p class="sub">Es el mismo apartamento que encuentras en Airbnb y Booking, pero hablas con nosotros desde el primer mensaje.</p>
+<section id="galeria"><div class="wrap">
+  <div class="galhead reveal">
+    <div><span class="eyebrow">Galería</span><h2 style="margin:0">Un lugar para <em>descansar</em></h2></div>
+    <button class="btn dark" id="allph">Ver todas las fotos</button>
+  </div>
+  <div class="mosaic reveal" id="mosaic"></div>
+</div></section>
+
+<section id="apartamento" style="padding-top:0"><div class="wrap two">
+  <div>
+    <span class="eyebrow">El apartamento</span>
+    <h2 id="aptname"></h2>
+    <p class="desc" id="aptdesc"></p>
+    <ul class="ams" id="ams"></ul>
+    <div class="hr"></div>
+    <span class="eyebrow">Condiciones de la reserva directa</span>
+    <div class="conds">
+      <div><b>Anticipo</b><span>Separas tus fechas con mínimo el valor de una noche. El resto se paga antes de la llegada.</span></div>
+      <div><b>Cancelación</b><span>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo. Con menos tiempo, el anticipo no se devuelve.</span></div>
+      <div><b>Depósito</b><span>Al llegar se deja un depósito de $300.000 por daños, que se devuelve completo al salir si todo está en orden.</span></div>
+      <div><b>Horarios</b><span>Llegada desde las 2:00 p.m. y salida hasta las 12:00 m. Llegada autónoma con cerradura de clave. Piscinas de 9:00 a.m. a 7:00 p.m.</span></div>
+    </div>
+  </div>
+  <aside class="book" id="reservar" aria-label="Reservar">
+    <div class="from"><b id="fromp"></b><span>por noche · hasta <span id="maxp"></span> personas</span></div>
+    <div class="sel">
+      <div id="selin"><small>Llegada</small><strong>Escoger</strong></div>
+      <div id="selout"><small>Salida</small><strong>Escoger</strong></div>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="cal" id="cal"></div>
+    <div class="pax">
+      <div><small>Huéspedes</small><span id="paxt"></span></div>
+      <div class="st"><button id="pmenos" aria-label="Menos huéspedes">−</button><span id="paxn"></span><button id="pmas" aria-label="Más huéspedes">+</button></div>
+    </div>
+    <div class="sum" id="sum"></div>
+    <a class="btn" id="bookwa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <p class="note">Aún no se cobra nada. Te confirmamos disponibilidad y precio final por WhatsApp. <button class="clear" id="limpiar" hidden>Borrar fechas</button></p>
+  </aside>
+</div></section>
+
+<section class="sand" id="precios"><div class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Precios</span>
+    <h2>Tarifas por <em>temporada</em></h2>
+    <p class="lead">Precio por noche para todo el apartamento, con IVA incluido. Los mismos precios que en las plataformas, sin tarifa de servicio.</p>
+  </div>
+  <div class="seasons" id="seasons"></div>
+  <p class="fine" id="fine"></p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <span class="eyebrow">Reserva directa</span>
+  <h2>Por qué reservar <em>con nosotros</em></h2>
+  <p class="lead">Es el mismo apartamento que encuentras en Airbnb y Booking, pero hablas con nosotros desde el primer mensaje.</p>
   <div class="why">
-    <div><b>0%</b><p>Sin tarifa de servicio de plataformas: pagas solo la noche, el aseo y la manilla del edificio.</p></div>
-    <div><b>1 chat</b><p>Te respondemos por WhatsApp, te confirmamos disponibilidad y te mandamos las instrucciones de llegada.</p></div>
+    <div><b>0%</b><p>Sin tarifa de servicio de plataformas: pagas solo las noches, el aseo y la manilla del edificio.</p></div>
+    <div><b>1 chat</b><p>Te respondemos por WhatsApp, confirmamos disponibilidad y te enviamos las instrucciones de llegada.</p></div>
     <div><b>3 formas</b><p>Pagas por transferencia, con link de pago Wompi (tarjeta o PSE, sin recargo) o en efectivo.</p></div>
   </div>
 </div></section>
 
-<section id="apartamentos"><div class="wrap">
-  <h2>Nuestros apartamentos</h2>
-  <p class="sub">Escoge el apartamento, mira las fotos y calcula tu estadía. La reserva se confirma por WhatsApp.</p>
-  <div class="cards" id="cards"></div>
+<section id="ubicacion"><div class="wrap loc">
+  <div class="reveal">
+    <span class="eyebrow">Ubicación</span>
+    <h2>Morros, la playa <em>tranquila</em> de Cartagena</h2>
+    <p class="lead">La única zona de Cartagena con edificios con salida directa a la playa. Restaurantes de comida de mar a pocos pasos, cerca del aeropuerto y de la ciudad amurallada.</p>
+    <ul>
+      <li><span>Playa</span><span>Salida directa</span></li>
+      <li><span>Aeropuerto Rafael Núñez</span><span>≈ 10 min en carro</span></li>
+      <li><span>Ciudad amurallada</span><span>≈ 20 min en carro</span></li>
+      <li><span>La Boquilla, restaurantes de mar</span><span>≈ 5 min</span></li>
+    </ul>
+  </div>
+  <div class="map reveal"><iframe title="Mapa de la ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.4649,-75.5015&z=14&output=embed"></iframe></div>
 </div></section>
 
-<section class="detail sand" id="detalle"><div class="wrap" id="detin"></div></section>
-
-<section id="como-reservar"><div class="wrap">
-  <h2>Cómo reservar</h2>
-  <p class="sub">Así de sencillo, sin crear cuentas ni pagar comisiones.</p>
+<section class="sand" id="como-reservar"><div class="wrap">
+  <span class="eyebrow">Cómo reservar</span>
+  <h2>Cuatro pasos, <em>sin crear cuentas</em></h2>
   <div class="steps">
-    <div><h3>Cotiza</h3>Escoge fechas y número de personas en el cotizador del apartamento.</div>
-    <div><h3>Escríbenos</h3>El botón te abre WhatsApp con tu cotización lista. Te confirmamos disponibilidad.</div>
-    <div><h3>Separa</h3>Pagas por transferencia o link de pago Wompi y te enviamos la confirmación.</div>
-    <div><h3>Llega</h3>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</div>
+    <div><i>01</i><h3>Escoge fechas</h3><p>Marca llegada y salida en el calendario y mira el total al instante.</p></div>
+    <div><i>02</i><h3>Escríbenos</h3><p>El botón abre WhatsApp con tu cotización lista. Confirmamos disponibilidad.</p></div>
+    <div><i>03</i><h3>Separa</h3><p>Pagas el anticipo por transferencia o link de pago Wompi y te enviamos la confirmación.</p></div>
+    <div><i>04</i><h3>Llega</h3><p>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</p></div>
   </div>
-  <div class="cond">
-    <div><b>Anticipo</b>Separas tus fechas con mínimo el valor de una noche. El resto se paga antes de la llegada.</div>
-    <div><b>Cancelación</b>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo. Con menos tiempo, el anticipo no se devuelve.</div>
-    <div><b>Depósito</b>Al llegar se deja un depósito de $300.000 por daños, que se devuelve completo al salir si todo está en orden.</div>
-  </div>
+</div></section>
+
+<section id="otros" hidden><div class="wrap">
+  <span class="eyebrow">Más opciones</span>
+  <h2>Otros apartamentos</h2>
+  <div class="cards" id="cards"></div>
 </div></section>
 </main>
 
 <footer id="contacto"><div class="wrap">
   <div class="cols">
-    <div><h3>Tu Apartamento Cartagena</h3>Apartamentos turísticos frente al mar. Un servicio de Tuparche, Inversiones Turísticas Epic S.A.S.</div>
+    <div><h3>Tu Apartamento Cartagena</h3>Apartamento turístico frente al mar en Morros, La Boquilla. Un servicio de Tuparche · Inversiones Turísticas Epic S.A.S.</div>
     <div><h3>Contacto</h3>WhatsApp: <a id="footwa" href="#" target="_blank" rel="noopener">+57 320 665 8668</a><br>Correo: tuparchecol@gmail.com<div class="redes" id="redes"></div></div>
-    <div><h3>Horarios</h3>Llegada desde las 2:00 p.m.<br>Salida hasta las 12:00 p.m.<br>Piscinas de 9:00 a.m. a 7:00 p.m.</div>
+    <div><h3>Horarios</h3>Llegada desde las 2:00 p.m.<br>Salida hasta las 12:00 m.<br>Piscinas de 9:00 a.m. a 7:00 p.m.</div>
   </div>
   <div class="legal">Registro Nacional de Turismo RNT 107360. Precios en pesos colombianos con IVA incluido. Advertencia: la explotación y el abuso sexual de menores de edad en Colombia son castigados penal y administrativamente, conforme a las Leyes 679 de 2001 y 1336 de 2009.</div>
 </div></footer>
 
-<a class="wa" id="floatwa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="32" height="32" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.2-.2-.5-.3z"/></svg></a>
+<div class="mbar" id="mbar"><div><b id="mbarp"></b><span>por noche · sin comisiones</span></div><a class="btn" href="#reservar">Ver fechas</a></div>
+
+<a class="wa" id="floatwa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.2-.2-.5-.3z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos">
+  <div class="bar"><span id="lbn"></span><button id="lbx" aria-label="Cerrar">✕</button></div>
+  <div class="stage" id="lbs"></div>
+  <div class="cap" id="lbc"></div>
+  <button class="nav prev" id="lbp" aria-label="Anterior">‹</button>
+  <button class="nav next" id="lbnx" aria-label="Siguiente">›</button>
+</div>
 
 <script src="ofertas.js"></script>
 <script>
 {
+// ===== Datos que se cambian =====
+const PORTADA = 'fotos/portovento/portada.jpg';   // Foto de fondo de la portada
 const WA = '573206658668';
 const ASEO = 98000, MANILLA = 25000;
 
@@ -217,16 +404,17 @@ const APTOS = [{
   personas: 6, alcobas: 2, banos: 2, m2: 93,
   base: 390000,
   descripcion: 'Apartamento de 2 alcobas con balcón y vista al mar, en un edificio de 15 pisos con salida directa a la playa. La alcoba principal tiene cama king y baño propio; la segunda tiene dos camas dobles, y en la sala hay un sofá cama. Ideal para familias y grupos de hasta 6 personas que quieren playa tranquila, piscina y comida de mar cerca, a pocos minutos del aeropuerto y de la ciudad amurallada.',
-  servicios: ['Salida directa a la playa','5 piscinas con jacuzzi en la terraza','Sauna y turco','Gimnasio','Jardín','Balcón con vista al mar','Aire acondicionado','Wifi','Cocina equipada','Parqueadero privado gratis','Cerradura con clave (llegada autónoma)','Sofá cama'],
+  servicios: [['ola','Salida directa a la playa'],['piscina','Piscinas con jacuzzi en la terraza'],['fuego','Sauna y turco'],['pesa','Gimnasio'],['hoja','Jardín'],['sol','Balcón con vista al mar'],['copo','Aire acondicionado'],['wifi','Wifi'],['cocina','Cocina equipada'],['parqueo','Parqueadero privado gratis'],['llave','Llegada autónoma con clave'],['sofa','Sofá cama en la sala']],
   // Fotos: número de la foto en fotos/portovento/. Videos: nombre del .mp4 en videos/portovento/ o un enlace de YouTube.
   fotos: [
-    ['04','Sala'],['15','Comedor'],['02','Alcoba principal con cama king'],['09','Segunda alcoba'],['11','Baño'],
-    ['12','Piscina con vista al mar'],['03','Terraza y piscinas'],['01','Jacuzzi'],['07','Piscina'],['10','Piscina'],
-    ['08','Playa frente al edificio'],['06','Playa de Morros'],['13','Edificio'],['14','Piscina'],['05','Vista desde el balcón']
+    ['12','Piscina con vista al mar'],['04','Sala'],['02','Alcoba principal con cama king'],['08','Playa frente al edificio'],['01','Jacuzzi'],
+    ['15','Comedor'],['09','Segunda alcoba'],['11','Baño'],['03','Terraza y piscinas'],['07','Piscina'],['10','Piscina'],
+    ['06','Playa de Morros'],['13','Edificio'],['14','Piscina'],['05','Vista desde el balcón']
   ],
-  portada: '03',
+  portada: '12',
   airbnb: 'https://www.airbnb.com.co/rooms/42687795',
-  // Precio por noche (con IVA). Fechas = noches, del día "desde" al día "hasta" inclusive.
+  resenas: '★ 4,48 · 62 reseñas en Airbnb',
+  // Precio por noche (con IVA). Fechas = noches, del día "desde" al día "hasta" inclusive. 0 = no disponible. Último número = estadía mínima.
   temporadas: [
     ['2026-12-13','2026-12-21',380000,'Diciembre'],
     ['2026-12-22','2026-12-26',550000,'Navidad',3],
@@ -244,144 +432,201 @@ const APTOS = [{
     ['2027-08-13','2027-08-15',450000,'Puente festivo',2],
     ['2027-10-29','2027-10-31',450000,'Puente festivo',2],
     ['2027-12-01','2028-12-31',0,'Fechas aún no abiertas']
-  ]
+  ],
+  // Noches ya reservadas por fuera (se bloquean en el calendario): ['desde','hasta'] inclusive.
+  ocupado: []
 }];
 
-const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
-const foto = (a, f) => `fotos/${a.id}/${f}.jpg`;
-const yt = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/); return m ? m[1] : ''; };
-const medio = (a, f) => {
-  const [src, cap] = f;
-  if (/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(src) && yt(src))
-    return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${yt(src)}" title="${esc(cap)}" allowfullscreen loading="lazy"></iframe><figcaption>${esc(cap)}</figcaption></figure>`;
-  if (/\.mp4$/i.test(src))
-    return `<figure><video src="videos/${a.id}/${esc(src)}" controls playsinline preload="metadata"></video><figcaption>${esc(cap)}</figcaption></figure>`;
-  return `<figure><img src="${foto(a, src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
-};
+// ===== Utilidades =====
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
+const corto = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + 'M' : Math.round(n/1000) + 'k';
 const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-const fechaBonita = s => parse(s).toLocaleDateString('es-CO', {day:'numeric', month:'short'});
+const sumar = (s, k) => { const d = parse(s); d.setDate(d.getDate() + k); return iso(d); };
+const bonita = s => parse(s).toLocaleDateString('es-CO', {weekday:'short', day:'numeric', month:'short'});
+const fechaCorta = s => parse(s).toLocaleDateString('es-CO', {day:'numeric', month:'short'});
+const yt = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/); return m ? m[1] : ''; };
+const HOY = iso(new Date());
 
-for (const id of ['navwa','herowa','footwa','floatwa'])
-  document.getElementById(id).href = waLink('Hola, quiero información para reservar un apartamento en Cartagena.');
+const ICON = {
+  ola:'<path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v6M9 6l3 3 3-3"/>',
+  piscina:'<path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 8h8M8 12h8M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  fuego:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-3-1-4 0-6z"/>',
+  pesa:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+  hoja:'<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l7-7"/>',
+  sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  copo:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/>',
+  cocina:'<rect x="4" y="9" width="16" height="12" rx="2"/><path d="M4 13h16M8 5v2M12 4v3M16 5v2"/>',
+  parqueo:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/>',
+  llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/>',
+  sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 11a2 2 0 0 1 2 2v1h14v-1a2 2 0 1 1 2 2v3H3v-3a2 2 0 0 1 0-4zM6 18v2M18 18v2"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.sol}</svg>`;
 
-document.getElementById('cards').innerHTML = APTOS.map(a => `
-  <a class="card" href="#${a.id}">
-    <img src="${foto(a, a.portada)}" alt="${esc(a.nombre)}" loading="lazy">
-    <div class="in"><h3>${esc(a.nombre)}</h3>
-    <p class="meta">${esc(a.zona)} · ${a.alcobas} alcobas · hasta ${a.personas} personas</p>
-    <div class="price">Desde ${fmt(a.base)} / noche</div></div>
-  </a>`).join('') + `<div class="card soon"><div><h3>Próximamente</h3>Más apartamentos frente al mar en Cartagena.</div></div>`;
+const elegido = () => APTOS.find(x => x.id === location.hash.slice(1)) || APTOS[0];
+let A = APTOS[0];
 
+// ===== Enlaces de WhatsApp =====
+for (const id of ['herowa','footwa','floatwa'])
+  $(id).href = waLink('Hola, quiero información para reservar el apartamento en Cartagena.');
+
+// ===== Portada y encabezado =====
+$('herobg').style.backgroundImage = `url('${PORTADA}')`;
+const top = $('top'), mbar = $('mbar');
+const alScroll = () => {
+  top.classList.toggle('solid', scrollY > 60);
+  const r = $('reservar').getBoundingClientRect();
+  mbar.classList.toggle('on', scrollY > innerHeight * .7 && (r.top > innerHeight || r.bottom < 0));
+};
+addEventListener('scroll', alScroll, {passive: true});
+
+// ===== Galería y visor =====
+const medios = a => a.fotos.map(([src, cap]) => {
+  if (/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/.test(src) && yt(src)) return {tipo:'yt', src: yt(src), cap, thumb:`https://i.ytimg.com/vi/${yt(src)}/hqdefault.jpg`};
+  if (/\.mp4$/i.test(src)) return {tipo:'mp4', src:`videos/${a.id}/${src}`, cap, thumb: ''};
+  return {tipo:'img', src:`fotos/${a.id}/${src}.jpg`, cap, thumb:`fotos/${a.id}/${src}.jpg`};
+});
+let M = [], lbI = 0;
+function pintarVisor() {
+  const m = M[lbI];
+  $('lbn').textContent = `${lbI + 1} / ${M.length}`;
+  $('lbc').textContent = m.cap;
+  $('lbs').innerHTML = m.tipo === 'yt' ? `<iframe src="https://www.youtube-nocookie.com/embed/${m.src}?autoplay=1" title="${esc(m.cap)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    : m.tipo === 'mp4' ? `<video src="${esc(m.src)}" controls autoplay playsinline></video>`
+    : `<img src="${esc(m.src)}" alt="${esc(m.cap)}">`;
+}
+const abrir = i => { lbI = i; pintarVisor(); $('lb').classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
+const cerrar = () => { $('lb').classList.remove('on'); $('lbs').innerHTML = ''; document.body.style.overflow = ''; };
+const paso = k => { lbI = (lbI + k + M.length) % M.length; pintarVisor(); };
+$('lbx').onclick = cerrar; $('lbp').onclick = () => paso(-1); $('lbnx').onclick = () => paso(1);
+addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
+let tx = null;
+$('lbs').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+$('lbs').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) paso(dx < 0 ? 1 : -1); tx = null; });
+$('allph').onclick = () => abrir(0);
+
+// ===== Calendario y cotizador =====
+const cal = {inD: null, outD: null, y: 0, m: 0, pax: 2};
 function noche(a, s) {
+  for (const [d, h] of a.ocupado || []) if (s >= d && s <= h) return {p: 0, n: 'Ocupado', min: 0};
   for (const t of a.temporadas) if (s >= t[0] && s <= t[1]) return {p: t[2], n: t[3], min: t[4] || 0};
   return {p: a.base, n: 'Temporada regular', min: 0};
 }
+const libre = s => s >= HOY && noche(A, s).p > 0;
+function maxSalida(ini) { let s = ini; for (let i = 0; i < 400; i++) { s = sumar(s, 1); if (!libre(s)) return s; } return s; }
+function minimo(s) { const x = noche(A, s); return x.min || ([5, 6].includes(parse(s).getDay()) ? 2 : 1); }
 
-function cotizar(a) {
-  const li = document.getElementById('q-in').value, lo = document.getElementById('q-out').value;
-  const pax = +document.getElementById('q-pax').value;
-  const out = document.getElementById('q-sum'), btn = document.getElementById('q-wa');
-  let msg = `Hola, quiero reservar ${a.nombre}.`;
-  if (!li || !lo || lo <= li) {
-    out.innerHTML = '<div class="l">Escoge la fecha de llegada y de salida.</div>';
-    btn.href = waLink(msg); return;
+function pintarCal() {
+  const {y, m, inD, outD} = cal;
+  const primero = new Date(y, m, 1), dias = new Date(y, m + 1, 0).getDate();
+  const hoyD = parse(HOY), tope = new Date(hoyD.getFullYear(), hoyD.getMonth() + 13, 1);
+  const lim = inD && !outD ? maxSalida(inD) : null;
+  let h = `<div class="mh"><button type="button" id="cprev" aria-label="Mes anterior" ${y === hoyD.getFullYear() && m === hoyD.getMonth() ? 'disabled' : ''}>‹</button>
+    <b>${primero.toLocaleDateString('es-CO', {month: 'long', year: 'numeric'})}</b>
+    <button type="button" id="cnext" aria-label="Mes siguiente" ${new Date(y, m + 1, 1) >= tope ? 'disabled' : ''}>›</button></div>
+    <div class="grid7">${['L','M','M','J','V','S','D'].map(d => `<div class="wd">${d}</div>`).join('')}`;
+  h += '<div></div>'.repeat((primero.getDay() + 6) % 7);
+  for (let d = 1; d <= dias; d++) {
+    const s = iso(new Date(y, m, d)), x = noche(A, s), ok = libre(s);
+    const comoSalida = lim && s > inD && s <= lim;
+    const activo = ok || comoSalida;
+    const cls = ['d'];
+    if (s < HOY) cls.push('past');
+    if (s === inD) cls.push(outD ? 'ini' : 'ini fin');
+    if (s === outD) cls.push('fin');
+    if (inD && outD && s > inD && s < outD) cls.push('rng');
+    const etiqueta = ok ? corto(x.p) : comoSalida ? 'salida' : '';
+    h += `<button type="button" class="${cls.join(' ')}" data-s="${s}" ${activo ? '' : 'disabled'} aria-label="${bonita(s)}${ok ? ', ' + fmt(x.p) : ', no disponible'}"><span>${d}</span><small>${etiqueta}</small></button>`;
   }
-  const d = parse(li), fin = parse(lo); let total = 0, n = 0, ocupado = false; const lineas = {};
-  while (d < fin) {
-    const s = iso(d), x = noche(a, s);
-    if (!x.p) ocupado = true;
-    total += x.p; n++;
-    lineas[x.p] = (lineas[x.p] || 0) + 1;
-    d.setDate(d.getDate() + 1);
-  }
-  const llegada = parse(li), primera = noche(a, li);
-  let min = primera.min || ([5,6].includes(llegada.getDay()) ? 2 : 1);
-  const desc = n >= 28 ? .2 : n >= 7 ? .1 : 0;
-  const dto = Math.round(total * desc);
-  const manilla = MANILLA * pax;
+  $('cal').innerHTML = h + '</div>';
+  $('cprev').onclick = () => { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } pintarCal(); };
+  $('cnext').onclick = () => { cal.m++; if (cal.m > 11) { cal.m = 0; cal.y++; } pintarCal(); };
+  $('cal').querySelectorAll('.d:not(:disabled)').forEach(b => b.onclick = () => tocar(b.dataset.s));
+}
+
+function tocar(s) {
+  if (cal.inD && !cal.outD && s > cal.inD && s <= maxSalida(cal.inD)) cal.outD = s;
+  else if (libre(s)) { cal.inD = s; cal.outD = null; }
+  pintarCal(); cotizar();
+}
+
+function cotizar() {
+  const {inD, outD, pax} = cal;
+  $('selin').querySelector('strong').textContent = inD ? fechaCorta(inD) : 'Escoger';
+  $('selout').querySelector('strong').textContent = outD ? fechaCorta(outD) : 'Escoger';
+  $('selout').classList.toggle('act', !!inD && !outD);
+  $('selin').classList.toggle('act', !inD);
+  $('paxn').textContent = pax; $('paxt').textContent = pax === 1 ? '1 persona' : `${pax} personas`;
+  $('pmenos').disabled = pax <= 1; $('pmas').disabled = pax >= A.personas;
+  $('limpiar').hidden = !inD;
+  const btn = $('bookwa'), sum = $('sum');
+  if (!inD) { $('hint').textContent = 'Toca el día de llegada'; sum.innerHTML = ''; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre}. ¿Qué fechas tienen disponibles?`); return; }
+  if (!outD) { $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${minimo(inD)} noche${minimo(inD) > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
+  let total = 0, n = 0; const lineas = {};
+  for (let s = inD; s < outD; s = sumar(s, 1)) { const p = noche(A, s).p; total += p; n++; lineas[p] = (lineas[p] || 0) + 1; }
+  const min = minimo(inD);
+  const desc = n >= 28 ? .2 : n >= 7 ? .1 : 0, dto = Math.round(total * desc), manilla = MANILLA * pax;
   const gran = total - dto + ASEO + manilla;
-  let h = Object.entries(lineas).map(([p, c]) => `<div class="l"><span>${c} noche${c>1?'s':''} × ${fmt(p)}</span><span>${fmt(p*c)}</span></div>`).join('');
-  if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${desc*100}%)</span><span>−${fmt(dto)}</span></div>`;
+  $('hint').textContent = `${n} noche${n > 1 ? 's' : ''} · ${fechaCorta(inD)} – ${fechaCorta(outD)}`;
+  let h = Object.entries(lineas).map(([p, c]) => `<div class="l"><span>${c} noche${c > 1 ? 's' : ''} × ${fmt(p)}</span><span>${fmt(p * c)}</span></div>`).join('');
+  if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${desc * 100}%)</span><span>−${fmt(dto)}</span></div>`;
   h += `<div class="l"><span>Aseo final</span><span>${fmt(ASEO)}</span></div>`;
   h += `<div class="l"><span>Manilla del edificio (${pax} × ${fmt(MANILLA)})</span><span>${fmt(manilla)}</span></div>`;
   h += `<div class="l t"><span>Total estimado</span><span>${fmt(gran)}</span></div>`;
-  if (ocupado) h = `<div class="l warn">Algunas de esas noches no están disponibles. Escríbenos y te proponemos otras fechas.</div>`;
-  else if (n < min) h += `<div class="l warn">Para esa fecha de llegada la estadía mínima es de ${min} noches.</div>`;
-  out.innerHTML = h;
-  msg += `\nLlegada: ${fechaBonita(li)}\nSalida: ${fechaBonita(lo)}\nNoches: ${n}\nPersonas: ${pax}` + (ocupado ? '' : `\nTotal estimado en la web: ${fmt(gran)}`) + `\n¿Está disponible?`;
-  btn.href = waLink(msg);
+  if (n < min) h += `<div class="l warn">Llegando ese día la estadía mínima es de ${min} noches.</div>`;
+  sum.innerHTML = h;
+  btn.textContent = 'Pedir reserva por WhatsApp';
+  btn.href = waLink(`Hola, quiero reservar ${A.nombre}.\nLlegada: ${bonita(inD)}\nSalida: ${bonita(outD)}\nNoches: ${n}\nPersonas: ${pax}\nTotal estimado en la web: ${fmt(gran)}\n¿Está disponible?`);
 }
+$('pmenos').onclick = () => { cal.pax = Math.max(1, cal.pax - 1); cotizar(); };
+$('pmas').onclick = () => { cal.pax = Math.min(A.personas, cal.pax + 1); cotizar(); };
+$('limpiar').onclick = () => { cal.inD = cal.outD = null; pintarCal(); cotizar(); };
 
-function detalle(a) {
-  const hoy = iso(new Date());
-  const tabla = a.temporadas.filter(t => t[1] >= hoy).map(t =>
-    `<tr><td>${esc(t[3])}</td><td>${fechaBonita(t[0])}${t[0]!==t[1] ? ' – ' + fechaBonita(t[1]) : ''}</td><td>${t[2] ? fmt(t[2]) : 'No disponible'}</td></tr>`).join('');
-  document.getElementById('detin').innerHTML = `
-    <p class="note"><a href="#apartamentos">← Todos los apartamentos</a></p>
-    <h2>${esc(a.nombre)}</h2>
-    <p class="sub" style="margin-bottom:20px">${esc(a.edificio)} · ${esc(a.zona)}</p>
-    <div class="gal" id="gal" tabindex="0">${a.fotos.map(f => medio(a, f)).join('')}</div>
-    <div class="galnav"><button id="gp" aria-label="Foto anterior">‹</button><button id="gn" aria-label="Foto siguiente">›</button></div>
-    <div class="two">
-      <div>
-        <div class="facts"><div><b>${a.personas}</b><span>personas</span></div><div><b>${a.alcobas}</b><span>alcobas</span></div><div><b>${a.banos}</b><span>baños</span></div><div><b>${a.m2} m²</b><span>de área</span></div></div>
-        <p>${esc(a.descripcion)}</p>
-        <h3>Lo que incluye</h3>
-        <ul class="am">${a.servicios.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-        <h3>Precios por noche</h3>
-        <table><thead><tr><th>Temporada</th><th>Noches</th><th>Precio</th></tr></thead><tbody>
-          <tr><td>Temporada regular</td><td>Resto del año</td><td>${fmt(a.base)}</td></tr>${tabla}</tbody></table>
-        <p class="note">Precios por noche para todo el apartamento (hasta ${a.personas} personas), con IVA incluido. Se suman el aseo final (${fmt(ASEO)}) y la manilla del edificio (${fmt(MANILLA)} por persona, una sola vez). Descuento de 10% por 7 noches o más y de 20% por 28 noches o más. Estadía mínima: 1 noche llegando de domingo a jueves, 2 noches llegando viernes, sábado o en puente festivo y 3 noches en temporada alta.</p>
-        <p class="note">Mira las reseñas de nuestros huéspedes en <a href="${a.airbnb}" target="_blank" rel="noopener">Airbnb</a>.</p>
-      </div>
-      <form class="quote" id="q" onsubmit="return false">
-        <h3>Calcula tu estadía</h3>
-        <div class="grid2">
-          <div><label for="q-in">Llegada</label><input type="date" id="q-in" min="${hoy}"></div>
-          <div><label for="q-out">Salida</label><input type="date" id="q-out" min="${hoy}"></div>
-        </div>
-        <label for="q-pax">Personas</label>
-        <select id="q-pax">${Array.from({length: a.personas}, (_, i) => `<option value="${i+1}"${i===3?' selected':''}>${i+1}</option>`).join('')}</select>
-        <div class="sum" id="q-sum"></div>
-        <a class="btn" id="q-wa" href="#" target="_blank" rel="noopener">Pedir reserva por WhatsApp</a>
-        <p class="note" style="color:#cfe6ee;margin:10px 0 0">El total es un estimado. Te confirmamos disponibilidad y precio final por WhatsApp.</p>
-      </form>
-    </div>`;
-  for (const id of ['q-in','q-out','q-pax']) document.getElementById(id).addEventListener('input', () => cotizar(a));
-  document.getElementById('q-in').addEventListener('change', e => {
-    const o = document.getElementById('q-out'); o.min = e.target.value;
-    if (!o.value || o.value <= e.target.value) { const d = parse(e.target.value); d.setDate(d.getDate()+2); o.value = iso(d); }
-    cotizar(a);
-  });
-  const gal = document.getElementById('gal');
-  const mover = k => { const w = gal.querySelector('figure').offsetWidth + 10; gal.scrollBy({left: k*w, behavior: 'smooth'}); };
-  document.getElementById('gp').onclick = () => mover(-1);
-  document.getElementById('gn').onclick = () => mover(1);
-  gal.addEventListener('keydown', e => { if (e.key==='ArrowLeft') mover(-1); if (e.key==='ArrowRight') mover(1); });
-  cotizar(a);
+// ===== Pintar el apartamento =====
+function pintar(a) {
+  A = a;
+  M = medios(a);
+  $('rating').href = a.airbnb; $('rating').textContent = a.resenas;
+  $('strip').innerHTML = [[a.personas,'Huéspedes'],[a.alcobas,'Alcobas'],[a.banos,'Baños'],[a.m2 + ' m²','Área'],['0 m','A la playa']]
+    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('mosaic').innerHTML = M.slice(0, 5).map((m, i) => `<button type="button" data-i="${i}" aria-label="Ver foto: ${esc(m.cap)}">
+    ${m.thumb ? `<img src="${esc(m.thumb)}" alt="${esc(m.cap)}" ${i ? 'loading="lazy"' : ''}>` : ''}${m.tipo !== 'img' ? '<span class="play">▶</span>' : ''}
+    ${i === 4 ? `<span class="more">+${M.length - 4} fotos</span>` : ''}</button>`).join('');
+  $('mosaic').querySelectorAll('button').forEach(b => b.onclick = () => abrir(+b.dataset.i));
+  $('aptname').innerHTML = esc(a.nombre).replace('·', '<em>·</em>');
+  $('aptdesc').textContent = a.descripcion;
+  $('ams').innerHTML = a.servicios.map(([k, t]) => `<li>${svg(k)}${esc(t)}</li>`).join('');
+  $('fromp').textContent = fmt(a.base); $('mbarp').textContent = 'Desde ' + fmt(a.base); $('maxp').textContent = a.personas;
+  const ts = a.temporadas.filter(t => t[1] >= HOY);
+  $('seasons').innerHTML = `<div class="season"><small>Resto del año</small><h3>Temporada regular</h3><b>${fmt(a.base)}</b></div>` +
+    ts.map(t => `<div class="season${t[2] ? '' : ' off'}"><small>${fechaCorta(t[0])}${t[0] !== t[1] ? ' – ' + fechaCorta(t[1]) : ''}</small><h3>${esc(t[3])}</h3><b>${t[2] ? fmt(t[2]) : 'No disponible'}</b></div>`).join('');
+  $('fine').textContent = `Se suman el aseo final (${fmt(ASEO)}) y la manilla del edificio (${fmt(MANILLA)} por persona, una sola vez). Descuento de 10% por 7 noches o más y de 20% por 28 noches o más. Estadía mínima: 1 noche llegando de domingo a jueves, 2 noches llegando viernes, sábado o en puente festivo, y 3 noches en temporada alta.`;
+  const hoyD = parse(HOY); cal.y = hoyD.getFullYear(); cal.m = hoyD.getMonth(); cal.inD = cal.outD = null; cal.pax = Math.min(cal.pax, a.personas);
+  pintarCal(); cotizar();
+  const otros = APTOS.filter(x => x !== a);
+  $('otros').hidden = !otros.length;
+  $('cards').innerHTML = otros.map(x => `<a class="card" href="#${x.id}"><img src="fotos/${x.id}/${x.portada}.jpg" alt="${esc(x.nombre)}" loading="lazy"><h3>${esc(x.nombre)}</h3><p>${esc(x.zona)} · desde ${fmt(x.base)} / noche</p></a>`).join('');
+  document.title = APTOS.length > 1 ? `${a.nombre} · Tu Apartamento Cartagena` : 'Tu Apartamento Cartagena · Frente al mar en Morros';
 }
+addEventListener('hashchange', () => { const a = APTOS.find(x => x.id === location.hash.slice(1)); if (a && a !== A) { pintar(a); $('apartamento').scrollIntoView(); } });
+pintar(elegido());
+alScroll();
 
-function ruta() {
-  const a = APTOS.find(x => x.id === location.hash.slice(1));
-  const sec = document.getElementById('detalle');
-  if (a) { detalle(a); sec.classList.add('on'); document.title = a.nombre + ' · Tu Apartamento Cartagena'; sec.scrollIntoView(); }
-  else sec.classList.remove('on');
-}
-// Ofertas (se editan en ofertas.js)
-const hoyO = iso(new Date());
-const ofs = (window.OFERTAS || []).filter(o => (!o.desde || o.desde <= hoyO) && (!o.hasta || o.hasta >= hoyO));
+// ===== Ofertas (se editan en ofertas.js) =====
+const ofs = (window.OFERTAS || []).filter(o => (!o.desde || o.desde <= HOY) && (!o.hasta || o.hasta >= HOY));
 if (ofs.length) {
-  const cont = document.getElementById('ofs');
+  const cont = $('ofs');
   cont.innerHTML = ofs.map(o => `<div class="of">${o.imagen ? `<img src="${esc(o.imagen)}" alt="" loading="lazy">` : ''}
-    <div class="tx"><h3>${esc(o.titulo)}</h3><p>${esc(o.texto || '')}</p>
+    <div class="tx"><span class="eyebrow" style="margin:0">Oferta</span><h3>${esc(o.titulo)}</h3><p>${esc(o.texto || '')}</p>
     <a class="btn" href="${waLink(o.mensaje || o.titulo)}" target="_blank" rel="noopener">${esc(o.boton || 'Quiero esta oferta')}</a></div></div>`).join('');
-  document.getElementById('ofertas').hidden = false;
-  const dots = document.getElementById('dots');
+  $('ofertas').hidden = false;
+  const dots = $('dots');
   if (ofs.length > 1) {
-    dots.innerHTML = ofs.map((_, i) => `<button aria-label="Oferta ${i+1}"></button>`).join('');
+    dots.innerHTML = ofs.map((_, i) => `<button aria-label="Oferta ${i + 1}"></button>`).join('');
     const ir = i => cont.scrollTo({left: i * cont.clientWidth, behavior: 'smooth'});
     const marcar = () => { const i = Math.round(cont.scrollLeft / cont.clientWidth); [...dots.children].forEach((b, j) => b.classList.toggle('on', i === j)); return i; };
     [...dots.children].forEach((b, i) => b.onclick = () => ir(i));
@@ -396,17 +641,20 @@ if (ofs.length) {
   }
 }
 
-// Redes sociales (se configuran en ofertas.js)
+// ===== Redes sociales (se configuran en ofertas.js) =====
 const R = window.REDES || {};
-const iconos = {
-  facebook: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-3.6 0-5 2.6-5 5.3V8H6v4h3v11h5V12h3.6l.4-4z"/></svg>',
-  instagram: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'
+const redes = {
+  facebook: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-3.6 0-5 2.6-5 5.3V8H6v4h3v11h5V12h3.6l.4-4z"/></svg>',
+  instagram: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'
 };
-document.getElementById('redes').innerHTML = Object.keys(iconos).filter(k => R[k]).map(k =>
-  `<a href="${esc(R[k])}" target="_blank" rel="noopener" aria-label="${k === 'facebook' ? 'Facebook' : 'Instagram'}">${iconos[k]}</a>`).join('');
+$('redes').innerHTML = Object.keys(redes).filter(k => R[k]).map(k =>
+  `<a href="${esc(R[k])}" target="_blank" rel="noopener" aria-label="${k === 'facebook' ? 'Facebook' : 'Instagram'}">${redes[k]}</a>`).join('');
 
-addEventListener('hashchange', ruta);
-ruta();
+// ===== Animación suave al aparecer =====
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
 </script>
 </body>
