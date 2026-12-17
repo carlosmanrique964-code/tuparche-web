@@ -58,6 +58,6 @@ window.OFERTAS = [
 
 // REDES SOCIALES: pega aquí los enlaces cuando estén creadas. Si quedan vacíos, no se muestran.
 window.REDES = {
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61597612083444',
   instagram: ''
 };
