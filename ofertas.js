@@ -36,6 +36,23 @@ window.OFERTAS = [
     enlace: '#morros-922',
     imagen: 'fotos/morros-922/04.jpg',
     desde: '2026-12-01', hasta: '2027-03-31'
+  },
+  {
+    titulo: 'Reserva directo y ahórrate la comisión',
+    texto: 'Mismo apartamento, mismas fotos, mismo precio por noche… pero sin la tarifa de servicio de las plataformas. Te atendemos nosotros por WhatsApp.',
+    boton: 'Quiero reservar directo',
+    mensaje: 'Hola, quiero reservar directo sin comisiones. ¿Qué tienen disponible?',
+    imagen: 'fotos/morros-922/18.jpg',
+    desde: '2026-12-01', hasta: '2027-12-31'
+  },
+  {
+    // Entra cuando se acaba el de diciembre, para que siempre haya 5
+    titulo: 'Escápate entre semana: desde 1 noche',
+    texto: 'Llega de domingo a jueves y quédate solo una noche si quieres. Playa tranquila, piscina y cero trancones.',
+    boton: 'Ver fechas entre semana',
+    mensaje: 'Hola, quiero una escapada entre semana. ¿Qué fechas tienen?',
+    imagen: 'fotos/portovento/12.jpg',
+    desde: '2026-12-21', hasta: '2027-12-31'
   }
 ];
 
