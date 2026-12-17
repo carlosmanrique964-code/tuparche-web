@@ -149,6 +149,12 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .d:disabled{cursor:default;color:#c3c8ca;text-decoration:line-through;text-decoration-color:#d6dadb}
 .d:disabled small{visibility:hidden}
 .d.past{text-decoration:none}
+.d.occ{color:#b4533a;text-decoration:line-through;text-decoration-color:rgba(180,83,58,.5);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(217,119,75,.13) 5px 7px)}
+.d.occ small{visibility:visible;color:#b4533a;font-size:8.5px;text-decoration:none}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:8px 0 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.leg .lo{background:repeating-linear-gradient(135deg,#fff 0 3px,rgba(217,119,75,.35) 3px 5px);border-color:rgba(217,119,75,.5)}
+.leg .ls{background:var(--ink);border-color:var(--ink)}
 .d:not(:disabled):hover span{background:var(--sand)}
 .d span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;margin-bottom:-2px}
 .d.rng{background:var(--sand)}
@@ -536,13 +542,14 @@ function pintarCal() {
     const activo = ok || comoSalida;
     const cls = ['d'];
     if (s < HOY) cls.push('past');
+    else if (!ok && !comoSalida) cls.push('occ');
     if (s === inD) cls.push(outD ? 'ini' : 'ini fin');
     if (s === outD) cls.push('fin');
     if (inD && outD && s > inD && s < outD) cls.push('rng');
-    const etiqueta = ok ? corto(x.p) : comoSalida ? 'salida' : '';
+    const etiqueta = ok ? corto(x.p) : comoSalida ? 'salida' : s >= HOY ? (x.n === 'Fechas aún no abiertas' ? 'cerrado' : 'ocupado') : '';
     h += `<button type="button" class="${cls.join(' ')}" data-s="${s}" ${activo ? '' : 'disabled'} aria-label="${bonita(s)}${ok ? ', ' + fmt(x.p) : ', no disponible'}"><span>${d}</span><small>${etiqueta}</small></button>`;
   }
-  $('cal').innerHTML = h + '</div>';
+  $('cal').innerHTML = h + '</div><div class="leg"><span><i></i>Disponible</span><span><i class="lo"></i>Ocupado</span><span><i class="ls"></i>Tus fechas</span></div>';
   $('cprev').onclick = () => { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } pintarCal(); };
   $('cnext').onclick = () => { cal.m++; if (cal.m > 11) { cal.m = 0; cal.y++; } pintarCal(); };
   $('cal').querySelectorAll('.d:not(:disabled)').forEach(b => b.onclick = () => tocar(b.dataset.s));
