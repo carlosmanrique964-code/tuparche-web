@@ -149,6 +149,14 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .d:disabled{cursor:default;color:#c3c8ca;text-decoration:line-through;text-decoration-color:#d6dadb}
 .d:disabled small{visibility:hidden}
 .d.past{text-decoration:none}
+.d.hot small{color:var(--sun2);font-weight:700}
+.d.hot span::after{content:'🔥';position:absolute;top:1px;right:3px;font-size:10px}
+.d{position:relative}
+.lh{display:flex;gap:10px;align-items:flex-start;background:#fdf0e8;border:1px solid #f4cdb6;color:#8a3d1c;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.4;margin:0 0 12px}
+.lh b{display:block;font-size:14px}
+.lh[hidden]{display:none}
+.leg .lf{border:0;width:auto;height:auto;font-style:normal;margin-right:4px}
+.apto .hotpill{position:absolute;right:14px;top:14px;background:var(--sun);color:#fff;font:700 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
 .d.occ{color:#b4533a;text-decoration:line-through;text-decoration-color:rgba(180,83,58,.5);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(217,119,75,.13) 5px 7px)}
 .d.occ small{visibility:visible;color:#b4533a;font-size:8.5px;text-decoration:none}
 .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:8px 0 0}
@@ -402,6 +410,7 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
     </div>
   </div>
   <aside class="book" id="reservar" aria-label="Reservar">
+    <div class="lh" id="lh" hidden><span style="font-size:20px">🔥</span><span><b>Precio de última hora</b><span id="lht"></span></span></div>
     <div class="from"><b id="fromp"></b><span>por noche · hasta <span id="maxp"></span> personas</span></div>
     <div class="sel">
       <div id="selin"><small>Llegada</small><strong>Escoger</strong></div>
@@ -462,7 +471,10 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
 // ===== Datos que se cambian =====
 const PORTADA = 'fotos/portovento/portada.jpg';   // Foto de fondo de la portada
 const WA = '573206658668';
-const ASEO = 98000, MANILLA = 25000;   // valores por defecto (cada apartamento puede tener los suyos: aseo, manilla)
+const ASEO = 98000, MANILLA = 25000;
+// Precio de última hora: descuento para las noches de los próximos días (igual que en Airbnb).
+// Desde el 7 ene 2027 baja de 22% a 15% (lo que decidió Carlos para Airbnb).
+const ULTIMA_HORA = {dias: 7, dto: new Date() >= new Date(2027, 0, 7) ? .15 : .22};   // valores por defecto (cada apartamento puede tener los suyos: aseo, manilla)
 
 // Para agregar otro apartamento: copiar el bloque completo { ... }, ponerle otro id y cambiar los datos.
 const APTOS = [{
@@ -584,6 +596,9 @@ const ICON = {
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.sol}</svg>`;
 
 let A = APTOS[0];
+const caliente = s => s >= HOY && s < sumar(HOY, ULTIMA_HORA.dias);
+const conDto = p => Math.round(p * (1 - ULTIMA_HORA.dto));
+const tieneUltimaHora = a => { for (let i = 0; i < ULTIMA_HORA.dias; i++) { const s = sumar(HOY, i); if (noche(a, s).p > 0) return true; } return false; };
 const OCC = {};   // fechas ocupadas leídas del calendario de Airbnb (ocupado.json)
 const aseoDe = a => a.aseo ?? ASEO, manillaDe = a => a.manilla ?? MANILLA;
 
@@ -604,7 +619,7 @@ $('mbarbtn').onclick = e => { e.preventDefault(); $('reservar').scrollIntoView({
 // ===== Lista de apartamentos con filtros =====
 const filtro = {alc: 0, pax: 0, ord: 'dest'};
 const tarjeta = a => `<a class="apto" href="#${a.id}">
-  <div class="ph"><img src="fotos/${a.id}/${a.portada}.jpg" alt="${esc(a.nombre)}" loading="lazy">${a.etiqueta ? `<span class="tag">${esc(a.etiqueta)}</span>` : ''}</div>
+  <div class="ph"><img src="fotos/${a.id}/${a.portada}.jpg" alt="${esc(a.nombre)}" loading="lazy">${a.etiqueta ? `<span class="tag">${esc(a.etiqueta)}</span>` : ''}${tieneUltimaHora(a) ? '<span class="hotpill">🔥 Última hora</span>' : ''}</div>
   <div><h3>${esc(a.nombre)}</h3><p class="sub">${esc(a.resumen || a.zona)}</p></div>
   <div class="ft"><span>${a.alcobas} alcoba${a.alcobas > 1 ? 's' : ''}</span><span>${a.banos} baño${a.banos > 1 ? 's' : ''}</span><span>Hasta ${a.personas} personas</span>${a.m2 ? `<span>${a.m2} m²</span>` : ''}</div>
   <div class="pr">Desde <b>${fmt(a.base)}</b> / noche</div></a>`;
@@ -676,13 +691,14 @@ function pintarCal() {
     const cls = ['d'];
     if (s < HOY) cls.push('past');
     else if (!ok && !comoSalida) cls.push('occ');
+    if (ok && caliente(s)) cls.push('hot');
     if (s === inD) cls.push(outD ? 'ini' : 'ini fin');
     if (s === outD) cls.push('fin');
     if (inD && outD && s > inD && s < outD) cls.push('rng');
-    const etiqueta = ok ? corto(x.p) : comoSalida ? 'salida' : s >= HOY ? (x.n === 'Fechas aún no abiertas' ? 'cerrado' : 'ocupado') : '';
+    const etiqueta = ok ? corto(caliente(s) ? conDto(x.p) : x.p) : comoSalida ? 'salida' : s >= HOY ? (x.n === 'Fechas aún no abiertas' ? 'cerrado' : 'ocupado') : '';
     h += `<button type="button" class="${cls.join(' ')}" data-s="${s}" ${ok || comoSalida ? '' : 'disabled'} aria-label="${bonita(s)}${ok ? ', ' + fmt(x.p) : ', no disponible'}"><span>${d}</span><small>${etiqueta}</small></button>`;
   }
-  $('cal').innerHTML = h + '</div><div class="leg"><span><i></i>Disponible</span><span><i class="lo"></i>Ocupado</span><span><i class="ls"></i>Tus fechas</span></div>';
+  $('cal').innerHTML = h + '</div><div class="leg"><span><i></i>Disponible</span><span><i class="lo"></i>Ocupado</span><span><i class="ls"></i>Tus fechas</span>' + (tieneUltimaHora(A) ? `<span><i class="lf">🔥</i>Última hora −${Math.round(ULTIMA_HORA.dto * 100)}%</span>` : '') + '</div>';
   $('cprev').onclick = () => { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } pintarCal(); };
   $('cnext').onclick = () => { cal.m++; if (cal.m > 11) { cal.m = 0; cal.y++; } pintarCal(); };
   $('cal').querySelectorAll('.d:not(:disabled)').forEach(b => b.onclick = () => tocar(b.dataset.s));
@@ -704,13 +720,18 @@ function cotizar() {
   const btn = $('bookwa'), sum = $('sum');
   if (!inD) { $('hint').textContent = 'Toca el día de llegada'; sum.innerHTML = ''; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre}. ¿Qué fechas tienen disponibles?`); return; }
   if (!outD) { const mn = minimo(inD); $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${mn} noche${mn > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
-  let total = 0, n = 0; const lineas = {};
-  for (let s = inD; s < outD; s = sumar(s, 1)) { const p = noche(A, s).p; total += p; n++; lineas[p] = (lineas[p] || 0) + 1; }
+  let total = 0, n = 0, normal = 0, uh = 0, nuh = 0; const lineas = {};
+  for (let s = inD; s < outD; s = sumar(s, 1)) {
+    const p = noche(A, s).p; total += p; n++; lineas[p] = (lineas[p] || 0) + 1;
+    if (caliente(s)) { uh += p - conDto(p); nuh++; } else normal += p;
+  }
   const min = minimo(inD), aseo = aseoDe(A), mani = manillaDe(A);
-  const desc = n >= 28 ? (A.dtoMes ?? .2) : n >= 7 ? (A.dtoSemana ?? .1) : 0, dto = Math.round(total * desc), manilla = mani * pax;
-  const gran = total - dto + aseo + manilla;
+  // Un solo descuento por noche: las de última hora llevan el suyo; el semanal o mensual va sobre las demás.
+  const desc = n >= 28 ? (A.dtoMes ?? .2) : n >= 7 ? (A.dtoSemana ?? .1) : 0, dto = Math.round(normal * desc), manilla = mani * pax;
+  const gran = total - uh - dto + aseo + manilla;
   $('hint').textContent = `${n} noche${n > 1 ? 's' : ''} · ${fechaCorta(inD)} – ${fechaCorta(outD)}`;
   let h = Object.entries(lineas).map(([p, c]) => `<div class="l"><span>${c} noche${c > 1 ? 's' : ''} × ${fmt(p)}</span><span>${fmt(p * c)}</span></div>`).join('');
+  if (uh) h += `<div class="l" style="color:var(--sun2);font-weight:600"><span>🔥 Última hora (${Math.round(ULTIMA_HORA.dto * 100)}%, ${nuh} noche${nuh > 1 ? 's' : ''})</span><span>−${fmt(uh)}</span></div>`;
   if (dto) h += `<div class="l"><span>Descuento por ${n >= 28 ? 'mes' : 'semana'} (${Math.round(desc * 100)}%)</span><span>−${fmt(dto)}</span></div>`;
   if (aseo) h += `<div class="l"><span>Aseo final</span><span>${fmt(aseo)}</span></div>`;
   if (mani) h += `<div class="l"><span>Manilla del edificio (${pax} × ${fmt(mani)})</span><span>${fmt(manilla)}</span></div>`;
@@ -738,6 +759,8 @@ function pintar(a) {
   $('aptdesc').textContent = a.descripcion;
   $('ams').innerHTML = a.servicios.map(([k, t]) => `<li>${svg(k)}${esc(t)}</li>`).join('');
   $('horario').textContent = a.horario || 'Llegada desde las 2:00 p.m. y salida hasta las 12:00 m. Llegada autónoma con cerradura de clave. Piscinas de 9:00 a.m. a 7:00 p.m.';
+  $('lh').hidden = !tieneUltimaHora(a);
+  $('lht').textContent = ` ${Math.round(ULTIMA_HORA.dto * 100)}% menos en las noches de los próximos ${ULTIMA_HORA.dias} días. Búscalas con la 🔥 en el calendario.`;
   $('fromp').textContent = fmt(a.base); $('mbarp').textContent = 'Desde ' + fmt(a.base); $('maxp').textContent = a.personas;
   const ts = a.temporadas.filter(t => t[1] >= HOY);
   $('seasons').innerHTML = `<div class="season"><small>Resto del año</small><h3>Temporada regular</h3><b>${fmt(a.base)}</b></div>` +
