@@ -786,7 +786,7 @@ if (ofs.length) {
   const cont = $('ofs');
   cont.innerHTML = ofs.map(o => `<div class="of">${o.imagen ? `<img src="${esc(o.imagen)}" alt="" loading="lazy">` : ''}
     <div class="tx"><span class="eyebrow" style="margin:0">Oferta</span><h3>${esc(o.titulo)}</h3><p>${esc(o.texto || '')}</p>
-    <a class="btn" href="${waLink(o.mensaje || o.titulo)}" target="_blank" rel="noopener">${esc(o.boton || 'Quiero esta oferta')}</a></div></div>`).join('');
+    <a class="btn" href="${o.enlace ? esc(o.enlace) : waLink(o.mensaje || o.titulo)}" ${o.enlace ? '' : 'target="_blank" rel="noopener"'}>${esc(o.boton || 'Quiero esta oferta')}</a></div></div>`).join('');
   $('ofertas').hidden = false;
   const dots = $('dots');
   if (ofs.length > 1) {

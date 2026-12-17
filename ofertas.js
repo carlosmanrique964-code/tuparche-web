@@ -1,13 +1,14 @@
 // BANNERS DE OFERTAS
 // Para cambiar las ofertas, edita esta lista. Cada banner se muestra solo entre "desde" y "hasta".
 // Campos: titulo, texto, boton (texto del botón), mensaje (lo que se escribe en WhatsApp al tocarlo),
+//         enlace (opcional: si se pone, el botón abre esa parte de la página en vez de WhatsApp, por ejemplo '#morros-922'),
 //         imagen (opcional: ruta de una foto, por ejemplo 'fotos/banners/navidad.jpg'), desde, hasta (AAAA-MM-DD).
 window.OFERTAS = [
   {
-    titulo: 'Diciembre frente al mar desde $380.000 la noche',
-    texto: 'Del 13 al 21 de diciembre, todo el apartamento para hasta 6 personas. IVA incluido.',
+    titulo: 'Diciembre frente al mar desde $310.000 la noche',
+    texto: 'Del 13 al 21 de diciembre: Morros 922 (1 alcoba) desde $310.000 y Portovento (2 alcobas) desde $380.000. IVA incluido.',
     boton: 'Separar mis fechas',
-    mensaje: 'Hola, vi la oferta de diciembre desde $380.000 la noche. ¿Qué fechas tienen disponibles?',
+    mensaje: 'Hola, vi la oferta de diciembre frente al mar. ¿Qué fechas tienen disponibles?',
     imagen: 'fotos/portovento/07.jpg',
     desde: '2026-12-01', hasta: '2026-12-20'
   },
@@ -16,16 +17,25 @@ window.OFERTAS = [
     texto: 'Por 7 noches o más, 10% de descuento. Por un mes o más, 20%.',
     boton: 'Cotizar una semana',
     mensaje: 'Hola, quiero cotizar una semana o más con el descuento.',
-    imagen: 'fotos/portovento/08.jpg',
+    imagen: 'fotos/morros-922/05.jpg',
     desde: '2026-12-01', hasta: '2027-12-31'
   },
   {
     titulo: 'Vacaciones de mitad de año: separa con una noche',
-    texto: 'Del 14 de junio al 18 de julio a $520.000 la noche. Asegura tus fechas con el valor de una noche.',
+    texto: 'Del 14 de junio al 18 de julio, desde $430.000 la noche. Asegura tus fechas con el valor de una noche.',
     boton: 'Separar vacaciones',
     mensaje: 'Hola, quiero separar fechas para las vacaciones de mitad de año.',
     imagen: 'fotos/portovento/03.jpg',
     desde: '2026-12-01', hasta: '2027-07-10'
+  },
+  {
+    titulo: 'Nuevo: Morros 922, vista al amanecer',
+    texto: '1 alcoba con balcón frente a la playa, para hasta 4 personas, desde $320.000 la noche.',
+    boton: 'Ver Morros 922',
+    mensaje: 'Hola, quiero información de Morros 922.',
+    enlace: '#morros-922',
+    imagen: 'fotos/morros-922/04.jpg',
+    desde: '2026-12-01', hasta: '2027-03-31'
   }
 ];
 
