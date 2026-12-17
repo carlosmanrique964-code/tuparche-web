@@ -5,8 +5,8 @@
 //         imagen (opcional: ruta de una foto, por ejemplo 'fotos/banners/navidad.jpg'), desde, hasta (AAAA-MM-DD).
 window.OFERTAS = [
   {
-    titulo: 'Diciembre frente al mar desde $310.000 la noche',
-    texto: 'Del 13 al 21 de diciembre: Morros 922 (1 alcoba) desde $310.000 y Portovento (2 alcobas) desde $380.000. IVA incluido.',
+    titulo: 'Diciembre frente al mar desde $380.000 la noche',
+    texto: 'Del 13 al 21 de diciembre: Portovento (2 alcobas) a $380.000 y Morros 922 (1 alcoba) a $390.000. IVA incluido.',
     boton: 'Separar mis fechas',
     mensaje: 'Hola, vi la oferta de diciembre frente al mar. ¿Qué fechas tienen disponibles?',
     imagen: 'fotos/portovento/07.jpg',
