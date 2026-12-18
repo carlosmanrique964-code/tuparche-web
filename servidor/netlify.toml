@@ -1,0 +1,4 @@
+# Servidor de firmas de Wompi en Netlify (base directory: servidor)
+[build]
+  publish = "publico"
+  functions = "netlify/functions"
