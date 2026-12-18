@@ -592,21 +592,7 @@ const APTOS = [{
     ['2027-12-01','2028-12-31',0,'Fechas aún no abiertas']
   ],
   ocupado: [['2026-12-25','2027-01-08']],   // según el calendario de Airbnb que mandó Carlos el 16 dic
-}, {
-  // Apartamento de PRUEBA para probar pagos con Wompi. Solo aparece con ?prueba=1 en la dirección. Borrar después.
-  id: 'prueba', prueba: true,
-  nombre: 'Prueba de pago', zona: 'Prueba interna', edificio: 'Prueba',
-  resumen: 'Solo para probar el pago', etiqueta: 'Prueba',
-  personas: 2, alcobas: 1, banos: 1,
-  base: 2000, aseo: 0, manilla: 0,
-  descripcion: 'Apartamento de prueba para revisar el pago con Wompi y el comprobante. No es una reserva real.',
-  servicios: [],
-  fotos: [['../portovento/12','Prueba']],
-  portada: '../portovento/12',
-  minimos: 'Prueba: mínimo 1 noche.',
-  temporadas: [],
-  ocupado: []
-}].filter(a => !a.oculto && (!a.prueba || /prueba=1/.test(location.search)));
+}].filter(a => !a.oculto);
 
 // ===== Utilidades =====
 const $ = id => document.getElementById(id);
@@ -769,7 +755,7 @@ function cotizar() {
   let total = 0, n = 0, normal = 0, uh = 0, nuh = 0; const lineas = {};
   for (let s = inD; s < outD; s = sumar(s, 1)) {
     const p = noche(A, s).p; total += p; n++; lineas[p] = (lineas[p] || 0) + 1;
-    if (caliente(s) && !A.prueba) { uh += p - conDto(p); nuh++; } else normal += p;
+    if (caliente(s)) { uh += p - conDto(p); nuh++; } else normal += p;
   }
   const min = minimo(inD), aseo = aseoDe(A), mani = manillaDe(A);
   // Un solo descuento por noche: las de última hora llevan el suyo; el semanal o mensual va sobre las demás.
@@ -784,7 +770,7 @@ function cotizar() {
   h += `<div class="l t"><span>Total estimado</span><span>${fmt(gran)}</span></div>`;
   if (n < min) h += `<div class="l warn">Llegando ese día la estadía mínima es de ${min} noches.</div>`;
   sum.innerHTML = h;
-  const p1 = noche(A, inD).p, anticipo = caliente(inD) && !A.prueba ? conDto(p1) : Math.round(p1 * (1 - desc));
+  const p1 = noche(A, inD).p, anticipo = caliente(inD) ? conDto(p1) : Math.round(p1 * (1 - desc));
   $('pagoval').textContent = fmt(anticipo);
   PAGO = {apto: A.id, ini: inD, fin: outD, pax, total: gran, anticipo};
   $('pagobtn').textContent = `Pagar anticipo ${fmt(anticipo)} con Wompi`;
