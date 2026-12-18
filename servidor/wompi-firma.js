@@ -21,7 +21,7 @@ export default {
     try { d = await req.json(); } catch { return new Response(JSON.stringify({error: 'json'}), {status: 400, headers: cors}); }
     const monto = Math.round(Number(d.monto));
     const ref = String(d.referencia || '');
-    if (!(monto >= 10000 && monto <= 50000000) || !/^[A-Za-z0-9_-]{6,60}$/.test(ref))
+    if (!(monto >= 1000 && monto <= 50000000) || !/^[A-Za-z0-9_-]{6,60}$/.test(ref))
       return new Response(JSON.stringify({error: 'datos'}), {status: 400, headers: cors});
     const centavos = monto * 100;
     const texto = `${ref}${centavos}COP${env.WOMPI_INTEGRITY}`;
