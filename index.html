@@ -194,6 +194,15 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .trust b{display:block;font:500 26px/1.15 "Playfair Display",serif;color:var(--ink);margin-bottom:8px}
 .trust p{margin:0;color:var(--mute);font-size:15px}
 .trust a{color:var(--sea)}
+.voces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+@media(max-width:860px){.voces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.voces{grid-template-columns:minmax(0,1fr)}}
+.voces figure{margin:0;background:#fff;border:1px solid rgba(15,42,51,.1);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.voces blockquote{margin:0;font:italic 400 18px/1.45 "Playfair Display",serif;color:var(--ink)}
+.voces blockquote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--sun)}
+.voces figcaption{font-size:13px;color:var(--mute);margin-top:auto}
+.voces figcaption b{color:var(--ink);font-weight:600}
+.vtit{margin:56px 0 0;font:500 28px/1.2 "Playfair Display",serif;color:var(--ink)}
 .pago{margin-top:12px;border-top:1px dashed rgba(15,42,51,.18);padding-top:12px}
 .pago .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink);width:100%;justify-content:center}
 .pago p{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -372,6 +381,15 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
     <div><small>Pago seguro</small><b>Wompi de Bancolombia</b><p>Pagas con tarjeta o PSE en la plataforma de Wompi, sin recargo. Nunca te pedimos los datos de tu tarjeta por chat.</p></div>
     <div><small>Tu anticipo</small><b>Devolución garantizada</b><p>Si cancelas con 15 días o más de anticipación, te devolvemos el anticipo completo.</p></div>
     <div><small>Separa fácil</small><b>Solo pagas 1 noche</b><p>Separas con el valor de la primera noche y el resto lo pagas al llegar, en el registro. Te enviamos la confirmación por escrito en WhatsApp.</p></div>
+  </div>
+  <h3 class="vtit">Lo que dicen nuestros huéspedes</h3>
+  <div class="voces">
+    <figure><blockquote>Excelente lugar, muy cómodo, bonito, tal cual como se ve en las fotos. Sin lugar a dudas me volvería a hospedar aquí.</blockquote><figcaption><b>Estefanía</b> · sep 2024 · Portovento</figcaption></figure>
+    <figure><blockquote>Muy buen alojamiento para disfrutar en familia. Bien ubicado y de fácil acceso, con todo lo necesario.</blockquote><figcaption><b>Shirley</b> · abr 2026 · Portovento</figcaption></figure>
+    <figure><blockquote>Muy amable y muy buen anfitrión, la verdad me sentí como en casa.</blockquote><figcaption><b>Richard</b> · jul 2024 · Portovento</figcaption></figure>
+    <figure><blockquote>Excelente experiencia, literalmente con los pies en la arena. ¡Volveré otras veces!</blockquote><figcaption><b>Thiago</b> · jun 2026 · Morros 922</figcaption></figure>
+    <figure><blockquote>El apartamento confortable, muy bien equipado y muy bien aseado. Salida a la playa y a la calle. ¡Volvería!</blockquote><figcaption><b>Ivonne Tatiana</b> · nov 2026 · Morros 922</figcaption></figure>
+    <figure><blockquote>Muy limpio, el edificio es hermoso y tenía todo lo que necesitaba. Sin duda lo recomiendo.</blockquote><figcaption><b>Juliana</b> · ene 2026 · Morros 922</figcaption></figure>
   </div>
 </div></section>
 
