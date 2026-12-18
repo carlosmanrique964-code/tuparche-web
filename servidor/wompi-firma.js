@@ -13,6 +13,8 @@ export default {
       'Content-Type': 'application/json'
     };
     if (req.method === 'OPTIONS') return new Response(null, {headers: cors});
+    // Revisión rápida: GET muestra si las claves están puestas (sin revelarlas).
+    if (req.method === 'GET') return new Response(JSON.stringify({ok: true, integridad: !!env.WOMPI_INTEGRITY, llave: !!env.WOMPI_PUBLIC, origenes: permitidos.length}), {headers: cors});
     if (req.method !== 'POST' || !permitidos.includes(origen))
       return new Response(JSON.stringify({error: 'no permitido'}), {status: 403, headers: cors});
     let d;
