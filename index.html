@@ -452,7 +452,7 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
     <a class="btn" id="bookwa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     <div class="pago" id="pago" hidden>
       <a class="btn line" id="pagobtn" href="https://checkout.wompi.co/l/VPOS_QpNCBi" target="_blank" rel="noopener">Pagar anticipo con Wompi</a>
-      <p>Paga solo cuando te confirmemos disponibilidad por WhatsApp. Escribe <b id="pagoval"></b> (la primera noche). El resto lo pagas al llegar. Tarjeta, PSE, Nequi o transferencia, sin recargo.</p>
+      <p>Paga solo cuando te confirmemos disponibilidad por WhatsApp. Pagas <b id="pagoval"></b> (la primera noche) y el resto al llegar. Tarjeta, PSE, Nequi o transferencia, sin recargo. Al terminar recibes tu comprobante.</p>
     </div>
     <p class="note">Aún no se cobra nada. Te confirmamos disponibilidad y precio final por WhatsApp. <button class="clear" id="limpiar" hidden>Borrar fechas</button></p>
   </aside>
@@ -749,7 +749,7 @@ function cotizar() {
   $('pmenos').disabled = pax <= 1; $('pmas').disabled = pax >= A.personas;
   $('limpiar').hidden = !inD;
   const btn = $('bookwa'), sum = $('sum');
-  $('pago').hidden = !(inD && outD);
+  $('pago').hidden = !(inD && outD); PAGO = null;
   if (!inD) { $('hint').textContent = 'Toca el día de llegada'; sum.innerHTML = ''; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre}. ¿Qué fechas tienen disponibles?`); return; }
   if (!outD) { const mn = minimo(inD); $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${mn} noche${mn > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
   let total = 0, n = 0, normal = 0, uh = 0, nuh = 0; const lineas = {};
@@ -772,10 +772,30 @@ function cotizar() {
   sum.innerHTML = h;
   const p1 = noche(A, inD).p, anticipo = caliente(inD) ? conDto(p1) : Math.round(p1 * (1 - desc));
   $('pagoval').textContent = fmt(anticipo);
+  PAGO = {apto: A.id, ini: inD, fin: outD, pax, total: gran, anticipo};
   $('pagobtn').textContent = `Pagar anticipo ${fmt(anticipo)} con Wompi`;
   btn.textContent = 'Pedir reserva por WhatsApp';
   btn.href = waLink(`Hola, quiero reservar ${A.nombre}.\nLlegada: ${bonita(inD)}\nSalida: ${bonita(outD)}\nNoches: ${n}\nPersonas: ${pax}\nTotal estimado en la web: ${fmt(gran)}\n¿Está disponible?`);
 }
+// ===== Pago del anticipo con Wompi (valor automático y comprobante) =====
+const WOMPI = {firma: 'https://tuparche-pagos.netlify.app/firma', generico: 'https://checkout.wompi.co/l/VPOS_QpNCBi'};
+var PAGO = null;
+$('pagobtn').onclick = async e => {
+  if (!PAGO) return;
+  e.preventDefault();
+  const b = $('pagobtn'), txt = b.textContent; b.textContent = 'Abriendo Wompi…';
+  const ref = ['TAC', PAGO.apto, PAGO.ini.replace(/-/g, ''), PAGO.fin.replace(/-/g, ''), PAGO.pax, PAGO.total, Date.now().toString(36)].join('_');
+  try {
+    const r = await fetch(WOMPI.firma, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({referencia: ref, monto: PAGO.anticipo})});
+    const d = await r.json();
+    if (!r.ok || !d.firma || !d.llave) throw new Error(d.error || 'sin firma');
+    const q = new URLSearchParams({'public-key': d.llave, currency: 'COP', 'amount-in-cents': d.centavos, reference: ref, 'signature:integrity': d.firma, 'redirect-url': location.origin + '/comprobante.html'});
+    location.href = 'https://checkout.wompi.co/p/?' + q.toString();
+  } catch (err) {
+    b.textContent = txt;
+    window.open(WOMPI.generico, '_blank', 'noopener');
+  }
+};
 $('pmenos').onclick = () => { cal.pax = Math.max(1, cal.pax - 1); cotizar(); };
 $('pmas').onclick = () => { cal.pax = Math.min(A.personas, cal.pax + 1); cotizar(); };
 $('limpiar').onclick = () => { cal.inD = cal.outD = null; pintarCal(); cotizar(); };
