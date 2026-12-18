@@ -194,6 +194,9 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .trust b{display:block;font:500 26px/1.15 "Playfair Display",serif;color:var(--ink);margin-bottom:8px}
 .trust p{margin:0;color:var(--mute);font-size:15px}
 .trust a{color:var(--sea)}
+.pago{margin-top:12px;border-top:1px dashed rgba(15,42,51,.18);padding-top:12px}
+.pago .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink);width:100%;justify-content:center}
+.pago p{font-size:13px;color:var(--mute);margin:8px 0 0}
 .sand{background:var(--sand)}
 .seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:34px}
 .season{background:#fff;border-radius:16px;padding:20px 22px}
@@ -393,7 +396,7 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
   <div class="steps">
     <div><i>01</i><h3>Escoge</h3><p>Busca el apartamento que te sirve y marca llegada y salida en su calendario.</p></div>
     <div><i>02</i><h3>Escríbenos</h3><p>El botón abre WhatsApp con tu cotización lista. Confirmamos disponibilidad.</p></div>
-    <div><i>03</i><h3>Separa</h3><p>Pagas el anticipo por transferencia o link de pago Wompi y te enviamos la confirmación.</p></div>
+    <div><i>03</i><h3>Separa</h3><p>Pagas la primera noche con Wompi desde la web (tarjeta, PSE o Nequi) y te enviamos la confirmación.</p></div>
     <div><i>04</i><h3>Llega</h3><p>24 horas antes te enviamos la dirección, la clave de la puerta y el wifi.</p></div>
   </div>
   <div class="conds" style="margin-top:48px">
@@ -447,6 +450,10 @@ body.det header.top{background:rgba(255,255,255,.96);color:var(--ink);box-shadow
     </div>
     <div class="sum" id="sum"></div>
     <a class="btn" id="bookwa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <div class="pago" id="pago" hidden>
+      <a class="btn line" id="pagobtn" href="https://checkout.wompi.co/l/VPOS_QpNCBi" target="_blank" rel="noopener">Pagar anticipo con Wompi</a>
+      <p>Paga solo cuando te confirmemos disponibilidad por WhatsApp. Escribe <b id="pagoval"></b> (la primera noche). El resto lo pagas al llegar. Tarjeta, PSE, Nequi o transferencia, sin recargo.</p>
+    </div>
     <p class="note">Aún no se cobra nada. Te confirmamos disponibilidad y precio final por WhatsApp. <button class="clear" id="limpiar" hidden>Borrar fechas</button></p>
   </aside>
 </div></section>
@@ -742,6 +749,7 @@ function cotizar() {
   $('pmenos').disabled = pax <= 1; $('pmas').disabled = pax >= A.personas;
   $('limpiar').hidden = !inD;
   const btn = $('bookwa'), sum = $('sum');
+  $('pago').hidden = !(inD && outD);
   if (!inD) { $('hint').textContent = 'Toca el día de llegada'; sum.innerHTML = ''; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre}. ¿Qué fechas tienen disponibles?`); return; }
   if (!outD) { const mn = minimo(inD); $('hint').textContent = 'Ahora toca el día de salida'; sum.innerHTML = `<div class="l"><span>Estadía mínima llegando ese día</span><span>${mn} noche${mn > 1 ? 's' : ''}</span></div>`; btn.textContent = 'Escríbenos por WhatsApp'; btn.href = waLink(`Hola, quiero reservar ${A.nombre} llegando el ${bonita(inD)}.`); return; }
   let total = 0, n = 0, normal = 0, uh = 0, nuh = 0; const lineas = {};
@@ -762,6 +770,9 @@ function cotizar() {
   h += `<div class="l t"><span>Total estimado</span><span>${fmt(gran)}</span></div>`;
   if (n < min) h += `<div class="l warn">Llegando ese día la estadía mínima es de ${min} noches.</div>`;
   sum.innerHTML = h;
+  const p1 = noche(A, inD).p, anticipo = caliente(inD) ? conDto(p1) : Math.round(p1 * (1 - desc));
+  $('pagoval').textContent = fmt(anticipo);
+  $('pagobtn').textContent = `Pagar anticipo ${fmt(anticipo)} con Wompi`;
   btn.textContent = 'Pedir reserva por WhatsApp';
   btn.href = waLink(`Hola, quiero reservar ${A.nombre}.\nLlegada: ${bonita(inD)}\nSalida: ${bonita(outD)}\nNoches: ${n}\nPersonas: ${pax}\nTotal estimado en la web: ${fmt(gran)}\n¿Está disponible?`);
 }
